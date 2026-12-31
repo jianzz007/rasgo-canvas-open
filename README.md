@@ -12,6 +12,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/jianzz007/rasgo-canvas-open/stargazers"><img src="https://img.shields.io/github/stars/jianzz007/rasgo-canvas-open?style=flat-square&amp;logo=github&amp;label=Stars&amp;labelColor=1f1f22&amp;color=3b3b40" alt="GitHub Stars" /></a>
+  <a href="https://github.com/jianzz007/rasgo-canvas-open/releases/latest"><img src="https://img.shields.io/github/v/release/jianzz007/rasgo-canvas-open?style=flat-square&amp;label=Release&amp;labelColor=1f1f22&amp;color=52525b" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A5%2022.5-52525b?style=flat-square&amp;labelColor=1f1f22" alt="Node.js >= 22.5" />
+  <img src="https://img.shields.io/badge/Workspace-Local--first%20%7C%20BYOK-52525b?style=flat-square&amp;labelColor=1f1f22" alt="Local-first BYOK" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-ELv2-52525b?style=flat-square&amp;labelColor=1f1f22" alt="Elastic License 2.0" /></a>
+</p>
+
+<p align="center">
   <strong>中文</strong> ·
   <a href="README.en.md">English</a> ·
   <a href="https://rasgoai.top"><strong>在线体验</strong></a> ·
