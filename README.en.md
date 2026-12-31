@@ -60,7 +60,7 @@ From prompt inspiration and text/image-to-image to **box-select inpainting, outp
 - **For Power Users & Teams**: **Infinite Canvas** with character cards, batch tables, storyboard tables, version comparisons, and workflow templates.
 
 ### 4. Native Adobe Photoshop Plugin (UXP)
-Stay inside Photoshop: run **Text-to-Image, Image-to-Image, Outpaint, Super-Resolution, and Background Removal** directly against your active layer, with automatic layer dimensions, 4K output, 16-multiple alignment, aspect presets, and batch generation (connect via `API Token` to your local server or Rasgo Cloud).
+Stay inside Photoshop: run **Text-to-Image, Image-to-Image, Outpaint, Super-Resolution, and Background Removal** directly against your active layer, with automatic layer dimensions, 4K output, 16-multiple alignment, aspect presets, and batch generation. Source and install scripts are included in [ps-plugin/README.md](ps-plugin/README.md).
 
 ### 5. Optional Film Studio Pipeline
 Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)** for an end-to-end **Script → Characters & Scenes → Storyboard & Video → 4-track Timeline Export** workflow.

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  /* ⚠️ UXP 样式铁律（0.2.0 实测补充，改样式前必读）
+     ① 不要用 <label> 包控件：UXP 的 UA 默认样式给 label/input/select/textarea 带了外边距，
+        作者样式里的 `margin` 简写在实机上没能盖掉它 —— 这就是「标签与控件之间 60px 空隙」的真因。
+        这里统一用 div.field-label + div.field，并用长手写 margin-* + !important 强制清零。
+     ② 不要靠 JS 设内联 style 改尺寸：宽高比格子里的小比例块用 span.style.width 写在实机不显示，
+        改为预置 CSS 类（.shape-11 / .shape-169 …），尺寸全部写在样式表里。
+     ③ 面板滚动靠 .scroll 容器（body overflow:hidden），不依赖 UXP 默认行为。
+     ④ 下面那条 `*` 通用清零带 !important —— 它**会压掉所有不带 !important 的 margin**。
+        0.1.9 实机现象「胶囊互相压边、保存/测试连接两键贴死、宽高比两行贴死」就是它造成的：
+        作者规则写了 margin 但没带 !important，全被清零。本文件所有间距声明一律带 !important。
+     ⑤ UXP 的 <button> 不保证布局子元素：宽高比卡片（比例示意块 + 文字）与开关（轨道 + 圆点）
+        仍用 <button> 时子元素不渲染，只剩文字。这两处改 <div> 承载，靠 click 监听工作。 */
+  * {
+    margin-top: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    margin-left: 0 !important;
+    box-sizing: border-box;
+  }
+  :root {
+    color-scheme: dark;
+    --bg: #2a2a2d;
+    --surface: #212124;
+    --track: #18181b;
+    --surface-hover: #35353a;
+    --input: #1d1d20;
+    --input-dark: #1d1d20;
+    --border: #3a3a40;
+    --border-strong: #52525b;
+    --line: #323237;
+    --ink: #ececef;
+    --ink-2: #9b9ba4;
+    --ink-3: #6c6c75;
+    --cta-bg: #f4f4f5;
+    --cta-hover: #ffffff;
+    --cta-ink: #141416;
+    --chip-active: #3a3a42;
+    --chip-active-border: #52525b;
+    --blue: #3b82f6;
+    --blue-hover: #60a5fa;
+  }
+  html, body { height: 100%; }
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, "Segoe UI", "Adobe Clean", sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink);
+    background-color: var(--bg);
+  }
+  .scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 10px; padding-right: 12px; padding-bottom: 10px; padding-left: 12px; }
+  .footer-dock {
+    flex: 0 0 auto;
+    padding-top: 8px; padding-right: 12px; padding-bottom: 10px; padding-left: 12px;
+    background-color: #242427;
+    border-top: 1px solid #34343a;
+  }
+
+  /* ── 顶部栏 ── */
+  .topbar { display: flex; align-items: center; margin-bottom: 10px !important; }
+  .topbar .title { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.2px; }
+  .update-banner { display: flex; align-items: center; padding: 8px !important; margin-bottom: 10px !important; border: 1px solid rgba(96, 165, 250, 0.42); border-radius: 7px; background-color: rgba(59, 130, 246, 0.12); }
+  #updateConfirm { flex-wrap: wrap; }
+  #updateConfirm .update-text { flex: 1 1 100%; margin-bottom: 6px !important; }
+  #updateConfirm .btn { flex: 0 0 auto; margin-right: 8px !important; }
+  .update-text { flex: 1 1 auto; font-size: 11px; color: var(--ink); margin-right: 8px !important; }
+  /* 余额徽章默认隐藏：服务端 creditsEnabled=false（正式版没有积分功能）时整块不出现，
+     也不再请求 /api/credits。显示由 JS 加 .show 控制（0.2.3 单包自适应）。 */
+  .balance {
+    display: none; flex: 0 0 auto; margin-right: 6px !important;
+    padding-top: 3px; padding-bottom: 3px; padding-left: 8px; padding-right: 8px;
+    border-radius: 6px; background-color: var(--surface); border: 1px solid var(--line);
+    font-size: 11px; line-height: 1.2; color: var(--ink-2); white-space: nowrap;
+  }
+  .balance.show { display: inline-block; }
+  /* 幽灵按钮：低存在感次级入口 */
+  .ghost-btn {
+    flex: 0 0 auto; height: 26px; line-height: 24px;
+    padding-top: 0; padding-bottom: 0; padding-left: 10px; padding-right: 10px;
+    background-color: var(--surface); color: var(--ink-2);
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: 11px; font-family: inherit; cursor: pointer;
+    appearance: none; -webkit-appearance: none; box-shadow: none;
+  }
+  .ghost-btn:hover { background-color: var(--surface-hover); border-color: var(--border-strong); color: var(--ink); }
+
+  /* ── 连接设置折叠面板 ── */
+  #settingsBox {
+    display: none; margin-bottom: 12px !important; padding-top: 12px; padding-right: 12px; padding-bottom: 10px; padding-left: 12px;
+    background-color: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  }
+  #settingsBox.open { display: block; }
+
+  /* ── 字段：标签紧贴控件（5px），字段之间 12px ── */
+  .field { margin-bottom: 12px !important; }
+  .field-label { display: block; margin-bottom: 5px !important; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+
+  input, select, textarea {
+    width: 100%; padding-top: 6px; padding-bottom: 6px; padding-left: 9px; padding-right: 9px;
+    background-color: var(--input); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: 12px; font-family: inherit;
+    appearance: none; -webkit-appearance: none; box-shadow: none;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--border-strong); border-width: 1px; background-color: #222226; }
+  /* UXP 的 <select> 原生控件比样式框高，标签下方会多出一条空白鬼影（0.2.1 实机截图）。
+     用固定高度的包裹容器 + overflow:hidden 把原生多出来的那部分裁掉，选择弹层不受影响。 */
+  .select-wrap { display: block; height: 30px; overflow: hidden; border-radius: 6px; background-color: var(--input); }
+  .select-wrap select { display: block; height: 30px; padding-top: 0 !important; padding-bottom: 0 !important; background-color: var(--input); }
+  .picker-native { display: none !important; }
+  .picker { display: block; position: relative; }
+  .picker-trigger {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; height: 32px; padding-top: 0; padding-bottom: 0; padding-left: 10px; padding-right: 9px;
+    background-color: var(--input); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 7px;
+    font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .picker-trigger:hover { border-color: var(--border-strong); background-color: #232327; }
+  .picker.open .picker-trigger { border-color: #d4d4d8; background-color: #232327; }
+  .picker-label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .picker-label.placeholder { color: var(--ink-3); font-weight: 400; }
+  .picker-arrow { flex: 0 0 auto; margin-left: 8px !important; font-size: 10px; color: var(--ink-2); }
+  .picker-menu {
+    display: none; margin-top: 5px !important; padding-top: 4px; padding-right: 4px; padding-bottom: 4px; padding-left: 4px;
+    background-color: #19191c; border: 1px solid #45454f; border-radius: 8px;
+  }
+  .picker.open .picker-menu { display: block; }
+  .picker-search {
+    display: block; width: 100%; height: 28px; margin-bottom: 4px !important;
+    padding-top: 0; padding-bottom: 0; padding-left: 8px; padding-right: 8px;
+    background-color: #242429; border: 1px solid #35353d; border-radius: 5px;
+    color: var(--ink); font-size: 11px;
+  }
+  .picker-list { display: block; max-height: 204px; overflow-y: auto; }
+  .picker-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 6px; padding-bottom: 6px; padding-left: 8px; padding-right: 8px;
+    border-radius: 5px; cursor: pointer; margin-bottom: 2px !important;
+  }
+  .picker-item:hover { background-color: #27272d; }
+  .picker-item.selected { background-color: #32323a; }
+  .picker-item.disabled { opacity: 0.4; cursor: default; }
+  .picker-item.disabled:hover { background-color: transparent; }
+  .picker-item-main { flex: 1 1 auto; min-width: 0; }
+  .picker-item-title { display: block; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .picker-item.selected .picker-item-title { color: #ffffff; font-weight: 600; }
+  .picker-item-sub { display: block; margin-top: 1px !important; font-size: 10px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .picker-item-check { flex: 0 0 auto; margin-left: 8px !important; font-size: 11px; font-weight: 700; color: #f4f4f5; }
+  .picker-empty { padding-top: 10px; padding-bottom: 10px; text-align: center; font-size: 11px; color: var(--ink-3); }
+  .prompt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px !important; }
+  .prompt-head .field-label { margin-bottom: 0 !important; }
+  .text-action {
+    flex: 0 0 auto; font-size: 11px; color: var(--ink-3); cursor: pointer;
+    padding-left: 4px; padding-right: 2px;
+  }
+  .text-action:hover { color: var(--ink); }
+  textarea { min-height: 74px; resize: vertical; line-height: 1.5; padding-top: 7px; padding-bottom: 7px; }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); }
+  .token-row { display: flex; }
+  .token-row input { flex: 1 1 auto; min-width: 0; margin-right: 6px !important; }
+  .row { display: flex; }
+  .grow-1 { flex: 1 1 0; min-width: 0; }
+  .row .grow-1 + .grow-1 { margin-left: 8px !important; }
+
+  /* ── 当前图层信息条 ── */
+  .layer-chip {
+    display: block; margin-bottom: 12px !important; padding-top: 5px; padding-bottom: 5px; padding-left: 9px; padding-right: 9px;
+    border-radius: 6px; background-color: var(--surface); border: 1px solid var(--line);
+    font-size: 11px; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ── 按钮 ── */
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 6px; padding-bottom: 6px; padding-left: 12px; padding-right: 12px;
+    border-radius: 7px; border: 1px solid var(--border);
+    background-color: var(--surface-hover); color: var(--ink);
+    font-size: 12px; font-weight: 500; font-family: inherit; cursor: pointer;
+    appearance: none; -webkit-appearance: none; box-shadow: none;
+  }
+  .btn:hover { background-color: #414148; border-color: var(--border-strong); }
+  .btn-primary {
+    background-color: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink);
+    font-size: 13px; font-weight: 600; border-radius: 8px;
+  }
+  .btn-primary:hover { background-color: var(--cta-hover); border-color: var(--cta-hover); }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .btn-primary:disabled { opacity: 0.85; cursor: default; }
+  .btn-primary:disabled:hover { background-color: var(--cta-bg); border-color: var(--cta-bg); }
+  .btn.block { width: 100%; height: 36px; }
+  .spinner-text { margin-left: 6px !important; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    display: none; width: 12px; height: 12px;
+    border-top: 2px solid #141416; border-right: 2px solid #141416;
+    border-bottom: 2px solid #141416; border-left: 2px solid rgba(20,20,22,0.22);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  .spinner.show { display: inline-block; }
+
+  /* ── 状态条（克制低噪，成功态轻描淡写） ── */
+  .status {
+    display: none; margin-top: 8px !important; padding-top: 6px; padding-bottom: 6px; padding-left: 10px; padding-right: 10px;
+    border-radius: 6px; font-size: 11px; line-height: 1.5;
+    text-align: left; word-break: break-word; white-space: pre-wrap;
+  }
+  .status.show { display: block; }
+  .status.ok { background-color: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.24); color: #6ee7b7; }
+  .status.err { background-color: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.42); color: #fca5a5; }
+  .status.busy { background-color: rgba(96, 165, 250, 0.10); border: 1px solid rgba(96, 165, 250, 0.34); color: #93c5fd; }
+
+  /* ── 图像设置区 ── */
+  .img-settings {
+    margin-bottom: 6px !important; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;
+    background-color: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .group { margin-bottom: 10px !important; }
+  .group-last { margin-bottom: 0 !important; }
+  .group-title { font-size: 11px; font-weight: 500; color: var(--ink-2); margin-bottom: 6px !important; }
+  .pills {
+    display: flex; flex-wrap: nowrap; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px;
+    background-color: var(--track); border: 1px solid #2b2b30; border-radius: 7px;
+  }
+  .pill {
+    flex: 1 1 0; min-width: 0; height: 24px; padding-left: 4px; padding-right: 4px;
+    border-radius: 5px; border: 1px solid transparent;
+    background-color: transparent; color: var(--ink-2);
+    font-size: 11px; font-weight: 500; font-family: inherit; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    appearance: none; -webkit-appearance: none; box-shadow: none;
+  }
+  .pill + .pill { margin-left: 2px !important; }
+  .pill:hover { color: var(--ink); background-color: rgba(255, 255, 255, 0.05); }
+  .pill.selected { background-color: var(--chip-active); border-color: var(--chip-active-border); color: #ffffff; font-weight: 600; }
+
+  .size-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px !important; }
+  .size-head .group-title { margin-bottom: 0 !important; }
+  /* 开关：轨道与圆点都是真实 <div>（UXP 里 span 的宽高与 ::after 伪元素不生效，实机会只剩文字） */
+  .switch { display: flex; align-items: center; font-size: 11px; color: var(--ink-2); background-color: transparent; border: none; cursor: pointer; font-family: inherit; }
+  .switch .track { display: block; width: 26px; height: 14px; border-radius: 7px; background-color: #3f3f46; position: relative; }
+  .switch .knob { display: block; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background-color: #a1a1aa; }
+  .switch.on .track { background-color: #e4e4e7; }
+  .switch.on .knob { left: 14px; background-color: #18181b; }
+  .switch .switch-text { margin-left: 6px !important; }
+
+  .dim-row { display: flex; align-items: center; }
+  .dim { display: flex; align-items: center; flex: 1 1 0; min-width: 0; height: 32px; overflow: hidden; border-radius: 6px; background-color: var(--input); border: 1px solid var(--border); }
+  .dim .dim-prefix {
+    flex: 0 0 auto; width: 26px; height: 30px; line-height: 30px; text-align: center; font-size: 10px; font-weight: 600; color: var(--ink-3);
+    background-color: rgba(255,255,255,0.03); border-right: 1px solid var(--line);
+  }
+  .dim input {
+    flex: 1 1 auto; min-width: 0; width: auto; height: 30px; line-height: 30px;
+    background-color: var(--input); border: none; border-radius: 0;
+    padding-top: 0; padding-bottom: 0; padding-left: 8px; padding-right: 8px;
+    color: var(--ink); font-size: 12px;
+    appearance: none; -webkit-appearance: none; box-shadow: none;
+  }
+  .dim input:disabled { opacity: 0.48; }
+  .dim-sep { flex: 0 0 auto; width: 22px; text-align: center; font-size: 11px; color: var(--ink-3); }
+
+  /* 宽高比格：百分比宽度 + space-between —— 面板拉宽拉窄都稳定 4 个一行（8 格正好两行） */
+  .aspect-grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .aspect {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 23.5%; height: 44px; border-radius: 7px; border: 1px solid #2b2b30;
+    background-color: var(--track); color: var(--ink-2);
+    font-size: 11px; font-family: inherit; cursor: pointer; flex: 0 0 auto;
+    margin-bottom: 5px !important;
+  }
+  .aspect:hover { background-color: #242429; border-color: #3f3f46; color: var(--ink); }
+  .aspect.selected { border-color: #d4d4d8; background-color: #303036; color: #ffffff; }
+  .aspect .label { margin-top: 4px !important; font-size: 10px; font-weight: 500; }
+  .shape { display: block; border: 1.5px solid #787882; border-radius: 1px; }
+  .aspect.selected .shape { border-color: #ffffff; }
+  .shape-11 { width: 18px; height: 18px; }
+  .shape-23 { width: 13px; height: 19px; }
+  .shape-43 { width: 20px; height: 15px; }
+  .shape-34 { width: 14px; height: 19px; }
+  .shape-169 { width: 21px; height: 12px; }
+  .shape-916 { width: 12px; height: 21px; }
+  .shape-219 { width: 22px; height: 9px; }
+  .shape-auto { width: 17px; height: 17px; border-style: dashed; }
+
+  .foot-hint { margin-top: 8px !important; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
+  .version-line { margin-top: 10px !important; font-size: 11px; color: var(--ink-3); }
+
+  /* 模式分段（0.3.0）：顶部主切换条，选中态采用高亮白底突出层级 */
+  .mode-pills { margin-bottom: 10px !important; border-radius: 8px; padding-top: 3px; padding-right: 3px; padding-bottom: 3px; padding-left: 3px; }
+  .mode-pills .pill { flex: 1 1 0; height: 26px; font-size: 11px; }
+  .mode-pills .pill.selected { background-color: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink); font-weight: 600; }
+  .hidden { display: none !important; }
+
+  /* 模型说明（0.3.0）：UXP 的 <option> 只能单行，说明单独一行 11px 灰字，切换模型时更新 */
+  .model-hint { margin-top: 6px !important; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
+
+  /* 参考图层多选（0.3.1）：图生图勾选 1~4 个图层作为多参考图 */
+  .ref-list { display: block; max-height: 180px; overflow-y: auto; margin-top: 8px !important; }
+  .ref-group-title { font-size: 11px; color: var(--ink-2); margin-top: 8px !important; margin-bottom: 4px !important; }
+  .ref-row { display: flex; align-items: center; padding: 7px 8px; margin-bottom: 6px !important; border: 1px solid var(--line); border-radius: 7px; background-color: var(--track); cursor: pointer; }
+  .ref-row.checked { border-color: #a1a1aa; background-color: #2c2c33; }
+  .ref-row.disabled { opacity: 0.45; }
+  .ref-chk { position: relative; flex: 0 0 auto; width: 15px; height: 15px; margin-right: 8px !important; border: 1px solid #6c6c75; border-radius: 4px; }
+  .ref-row.checked .ref-chk { background-color: var(--cta-bg); border-color: var(--cta-bg); }
+  .ref-row.checked .ref-chk::after { content: '✓'; position: absolute; left: 2px; top: -2px; font-size: 12px; color: #141416; font-weight: 700; }
+  .ref-name { flex: 1 1 auto; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ref-size { flex: 0 0 auto; font-size: 11px; color: var(--ink-3); margin-left: 8px !important; }
+  .ref-num { flex: 0 0 auto; min-width: 28px; font-size: 11px; font-weight: 600; color: var(--ink); margin-right: 8px !important; }
+  .ref-move { flex: 0 0 auto; width: 20px; height: 20px; line-height: 18px; text-align: center; font-size: 11px; color: var(--ink-2); background-color: var(--surface); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; margin-left: 8px !important; }
+  .ref-move.disabled { opacity: 0.3; cursor: default; }
+  .ref-map { font-size: 11px; line-height: 1.5; color: var(--ink-3); margin-bottom: 6px !important; word-break: break-all; }
+  .ref-empty { font-size: 11px; color: var(--ink-3); padding: 8px 0 !important; }
+  /* 扩图预览（0.3.3）：固定尺寸预览区 + 可拖图片 + 8 个把手（32px 热区 / 20px 视觉圆点） */
+  .op-preview { position: relative; width: 100%; height: 260px; display: flex; align-items: center; justify-content: center; background-color: var(--track); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px !important; overflow: hidden; }
+  .op-stage { position: relative; background-color: #ffffff; border: 1px dashed #3b82f6; }
+  .op-stage.op-dragging-edge { border-color: #60a5fa; border-style: solid; }
+  .op-stage.op-dragging-move { border-color: #60a5fa; border-style: solid; }
+  .op-thumb { position: absolute; display: block; cursor: move; }
+  .op-loadhint { position: absolute; font-size: 11px; color: var(--ink-3); }
+  .op-handle { position: absolute; width: 32px !important; height: 32px !important; background-color: transparent; }
+  .op-handle-dot { position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; background-color: #f4f4f5; border: 2px solid #18181b; border-radius: 50%; }
+  .op-handle-active .op-handle-dot { background-color: #ffd54a; border-color: #18181b; }
+  .op-nw { left: -16px !important; top: -16px !important; cursor: nwse-resize; }
+  .op-n { left: 50% !important; top: -16px !important; margin-left: -16px !important; cursor: ns-resize; }
+  .op-ne { right: -16px !important; top: -16px !important; cursor: nesw-resize; }
+  .op-e { right: -16px !important; top: 50% !important; margin-top: -16px !important; cursor: ew-resize; }
+  .op-se { right: -16px !important; bottom: -16px !important; cursor: nwse-resize; }
+  .op-s { left: 50% !important; bottom: -16px !important; margin-left: -16px !important; cursor: ns-resize; }
+  .op-sw { left: -16px !important; bottom: -16px !important; cursor: nesw-resize; }
+  .op-w { left: -16px !important; top: 50% !important; margin-top: -16px !important; cursor: ew-resize; }
+  .gen-row { display: flex; align-items: center; }
+  .gen-row #opReset { flex: 0 0 auto; margin-right: 8px !important; }
+  .gen-row #generate { flex: 1 1 auto; }
+</style>
+</head>
+<body>
+  <div class="scroll">
+    <div class="topbar">
+      <span class="title">Rasgo</span>
+      <span class="balance" id="balance">余额 —</span>
+      <button class="ghost-btn" id="toggleSettings">设置</button>
+    </div>
+
+    <div class="update-banner hidden" id="updateBanner">
+      <span class="update-text" id="updateText"></span>
+      <button class="ghost-btn" id="updateDownload">立即更新</button>
+    </div>
+
+    <div class="update-banner hidden" id="updateConfirm">
+      <span class="update-text" id="updateConfirmText"></span>
+      <button class="btn" id="confirmUpdate">确认更新</button>
+      <button class="ghost-btn" id="cancelUpdate">取消</button>
+    </div>
+
+    <div id="settingsBox">
+      <div class="field">
+        <div class="field-label">服务地址</div>
+        <input id="baseUrl" placeholder="http://localhost:3230" autocomplete="off" />
+      </div>
+      <div class="field">
+        <div class="field-label">API Token</div>
+        <div class="token-row">
+          <input id="token" type="password" placeholder="rct_…（网页端个人设置里生成）" autocomplete="off" />
+          <button class="ghost-btn" id="toggleToken">显示</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn grow-1" id="saveSettings">仅保存</button>
+        <button class="btn btn-primary grow-1" id="testConn">保存并连接</button>
+      </div>
+      <div class="version-line" id="pluginVersion">插件版本 v0.3.21 · 支持自动更新</div>
+    </div>
+
+    <div class="pills mode-pills" id="modePills"></div>
+
+    <div class="layer-chip" id="activeLayerText">当前图层：—</div>
+
+    <div class="field" id="modelField">
+      <div class="field-label">模型</div>
+      <div class="picker-native"><div class="select-wrap"><select id="model"><option value="">— 请先测试连接 —</option></select></div></div>
+      <div class="picker" id="modelPicker">
+        <div class="picker-trigger" id="modelPickerBtn">
+          <span class="picker-label placeholder" id="modelPickerLabel">点击配置连接…</span>
+          <span class="picker-arrow" id="modelPickerArrow">▾</span>
+        </div>
+        <div class="picker-menu" id="modelPickerMenu">
+          <input class="picker-search hidden" id="modelPickerSearch" type="text" placeholder="搜索模型…" autocomplete="off" />
+          <div class="picker-list" id="modelPickerList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field hidden" id="refLayersSection">
+      <div class="field-label">参考图层（勾选 1~4 个，当前层默认勾上）</div>
+      <div class="ref-list" id="refLayersList"></div>
+      <div class="model-hint" id="refLayersHint"></div>
+    </div>
+
+    <div class="field" id="promptField">
+      <div class="prompt-head">
+        <div class="field-label">提示词</div>
+        <span class="text-action hidden" id="clearPrompt">清空</span>
+      </div>
+      <div class="ref-map hidden" id="refMap"></div>
+      <textarea id="prompt" placeholder="描述要生成的画面…（Ctrl+Enter 直接生成）"></textarea>
+    </div>
+
+    <div class="img-settings" id="t2iSection">
+      <div class="group">
+        <div class="group-title">质量</div>
+        <div class="pills" id="qualityPills"></div>
+      </div>
+      <div class="group">
+        <div class="group-title">分辨率</div>
+        <div class="pills" id="resolutionPills"></div>
+      </div>
+      <div class="group">
+        <div class="size-head">
+          <div class="group-title">尺寸</div>
+          <div class="switch on" id="align16"><div class="track"><div class="knob"></div></div><span class="switch-text">16 倍数对齐</span></div>
+        </div>
+        <div class="dim-row">
+          <div class="dim"><span class="dim-prefix">W</span><input id="dimW" type="text" value="1024" /></div>
+          <span class="dim-sep">↔</span>
+          <div class="dim"><span class="dim-prefix">H</span><input id="dimH" type="text" value="1024" /></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">宽高比</div>
+        <div class="aspect-grid" id="aspectGrid"></div>
+      </div>
+      <div class="group group-last">
+        <div class="group-title">生成张数</div>
+        <div class="pills" id="countPills"></div>
+      </div>
+    </div>
+
+    <div class="img-settings hidden" id="upscaleSection">
+      <div class="group">
+        <div class="field-label">超分模型</div>
+        <div class="picker-native"><div class="select-wrap"><select id="upscaleModel"><option value="">— 测试连接后加载 —</option></select></div></div>
+        <div class="picker" id="upscalePicker">
+          <div class="picker-trigger" id="upscalePickerBtn">
+            <span class="picker-label placeholder" id="upscalePickerLabel">连接后加载</span>
+            <span class="picker-arrow" id="upscalePickerArrow">▾</span>
+          </div>
+          <div class="picker-menu" id="upscalePickerMenu">
+            <div class="picker-list" id="upscalePickerList"></div>
+          </div>
+        </div>
+        <div class="model-hint" id="upscaleHint"></div>
+      </div>
+      <div class="group">
+        <div class="field-label">目标长边（像素）</div>
+        <div class="dim-row">
+          <div class="dim"><span class="dim-prefix">px</span><input id="upscaleTarget" type="text" value="2048" /></div>
+        </div>
+      </div>
+      <div class="foot-hint">重建细节并放大，输出尺寸会比原图大。</div>
+    </div>
+
+    <div class="img-settings hidden" id="mattingSection">
+      <div class="group">
+        <div class="field-label">抠图模型</div>
+        <div class="picker-native"><div class="select-wrap"><select id="mattingModel"><option value="">— 测试连接后加载 —</option></select></div></div>
+        <div class="picker" id="mattingPicker">
+          <div class="picker-trigger" id="mattingPickerBtn">
+            <span class="picker-label placeholder" id="mattingPickerLabel">连接后加载</span>
+            <span class="picker-arrow" id="mattingPickerArrow">▾</span>
+          </div>
+          <div class="picker-menu" id="mattingPickerMenu">
+            <div class="picker-list" id="mattingPickerList"></div>
+          </div>
+        </div>
+        <div class="model-hint" id="mattingHint"></div>
+      </div>
+      <div class="foot-hint">去掉背景，结果插入为带透明通道的新图层。</div>
+    </div>
+
+    <div class="img-settings hidden" id="outpaintSection">
+      <div class="op-preview" id="opPreview">
+        <div class="op-stage hidden" id="opStage"></div>
+        <div class="op-loadhint" id="opLoadHint">读取缩略图…</div>
+      </div>
+      <div class="model-hint" id="outpaintSizeHint">输出尺寸：—</div>
+      <div class="foot-hint">拖动四周把手调整扩展范围，拖动图片可移动画面位置（最小为原图）。</div>
+    </div>
+  </div>
+
+  <div class="footer-dock">
+    <div class="gen-row">
+      <button class="ghost-btn hidden" id="opReset">重置</button>
+      <button id="generate" class="btn btn-primary block">
+        <span class="spinner" id="genSpinner"></span>
+        <span id="genLabel">生成图像</span>
+      </button>
+    </div>
+
+    <div class="status" id="statusCloud"></div>
+    <div class="status" id="statusLocal"></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

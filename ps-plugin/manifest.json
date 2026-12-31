@@ -1,0 +1,38 @@
+{
+  "id": "com.rasgo.canvas.psplugin",
+  "name": "Rasgo 生图",
+  "version": "0.3.21",
+  "main": "index.html",
+  "manifestVersion": 4,
+  "host": [
+    {
+      "app": "PS",
+      "minVersion": "23.0.0",
+      "data": { "apiVersion": 2, "loadEvent": "startup" }
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": [
+        "http://localhost:3230",
+        "http://127.0.0.1:3230",
+        "http://localhost:3240",
+        "http://localhost:3250",
+        "https://rasgoai.top",
+        "https://www.rasgoai.top"
+      ]
+    },
+    "localFileSystem": "fullAccess"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "rasgo.generate.panel",
+      "label": { "default": "Rasgo 生图" },
+      "minimumSize": { "width": 260, "height": 480 },
+      "maximumSize": { "width": 800, "height": 2400 },
+      "preferredDockedSize": { "width": 320, "height": 720 },
+      "preferredFloatingSize": { "width": 340, "height": 760 }
+    }
+  ]
+}
