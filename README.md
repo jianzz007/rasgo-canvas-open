@@ -159,3 +159,12 @@ chmod +x start.sh && ./start.sh
 本项目源码采用 [Elastic License 2.0 (ELv2)](LICENSE)（**Source-Available / 源码可用**）：允许个人与企业内部免费使用、修改与自部署，**禁止作为托管 SaaS 服务提供给第三方**。
 
 第三方与上游基础代码版权声明详见 [NOTICE](NOTICE)。
+
+## Star History
+
+<a href="https://www.star-history.com/#jianzz007/rasgo-canvas-open&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jianzz007/rasgo-canvas-open&amp;type=Date&amp;theme=dark" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=jianzz007/rasgo-canvas-open&amp;type=Date" width="100%" />
+  </picture>
+</a>

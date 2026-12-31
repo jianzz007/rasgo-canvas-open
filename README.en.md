@@ -157,3 +157,12 @@ Free for personal and internal enterprise self-hosting. For **commercial hosted 
 Licensed under the [Elastic License 2.0 (ELv2)](LICENSE) (**Source-Available**): free to use, copy, modify, and self-host internally; **prohibited to provide as a hosted or managed SaaS service to third parties**.
 
 Third-party and upstream copyright notices are preserved in [NOTICE](NOTICE).
+
+## Star History
+
+<a href="https://www.star-history.com/#jianzz007/rasgo-canvas-open&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jianzz007/rasgo-canvas-open&amp;type=Date&amp;theme=dark" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=jianzz007/rasgo-canvas-open&amp;type=Date" width="100%" />
+  </picture>
+</a>
