@@ -59,8 +59,8 @@ From prompt inspiration and text/image-to-image to **box-select inpainting, outp
 - **For Beginners**: One-prompt home creation, clean **Image / Video Workbenches**, and a curated **Prompt Library**.
 - **For Power Users & Teams**: **Infinite Canvas** with character cards, batch tables, storyboard tables, version comparisons, and workflow templates.
 
-### 4. Native Adobe Photoshop Plugin (UXP)
-Stay inside Photoshop: run **Text-to-Image, Image-to-Image, Outpaint, Super-Resolution, and Background Removal** directly against your active layer, with automatic layer dimensions, 4K output, 16-multiple alignment, aspect presets, and batch generation. Source and install scripts are included in [ps-plugin/README.md](ps-plugin/README.md).
+### 4. Native Adobe Photoshop Plugin (UXP · v0.3.22)
+Stay inside Photoshop: run **Text-to-Image, Image-to-Image, Outpaint, Super-Resolution, and Background Removal** directly against your active layer, with automatic layer dimensions, **dynamic per-model resolutions (including 8K for `nano-banana-3` / `nano3`)**, 16-multiple alignment, aspect presets, and batch generation. Source and install scripts are included in [ps-plugin/README.md](ps-plugin/README.md).
 
 ### 5. Optional Film Studio Pipeline
 Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)** for an end-to-end **Script → Characters & Scenes → Storyboard & Video → 4-track Timeline Export** workflow.
@@ -111,7 +111,7 @@ Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)
     <td width="50%"><img src="assets/screenshots/config.jpg" alt="Multi-protocol channel settings" /></td>
   </tr>
   <tr>
-    <td><b>Photoshop Plugin (UXP)</b>: Layer-level text/image-to-image, outpaint, upscale &amp; matting (4K / 16x alignment).</td>
+    <td><b>Photoshop Plugin (UXP · v0.3.22)</b>: Layer-level gen/edit/outpaint/upscale/matting with dynamic per-model resolutions up to <b>8K</b> (nano3).</td>
     <td><b>Multi-Protocol Channels &amp; Health</b>: OpenAI / Google Gemini / Volcengine Ark presets, keys stay strictly local.</td>
   </tr>
 </table>

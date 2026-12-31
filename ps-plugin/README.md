@@ -1,6 +1,6 @@
-# Rasgo Canvas Photoshop Plugin (UXP)
+# Rasgo Canvas Photoshop Plugin (UXP · v0.3.22)
 
-在 **Adobe Photoshop（23.0+）** 内直接调用 Rasgo Canvas 能力：支持 **文生图、图生图、扩图、超分、抠图**，自动识别当前图层尺寸，支持 4K 输出、16 倍数对齐、常用宽高比与批量生成。
+在 **Adobe Photoshop（23.0+）** 内直接调用 Rasgo Canvas 能力：支持 **文生图、图生图、扩图、超分、抠图**，自动识别当前图层尺寸，**按模型动态匹配可选分辨率（含 `nano-banana-3` / `nano3` 8K 输出，最高 7680×4320）**，支持 16 倍数对齐、常用宽高比与批量生成。
 
 ## 目录内容
 
