@@ -138,7 +138,7 @@ chmod +x start.sh && ./start.sh
 ### 配置模型
 
 - **自带 API Key（BYOK）**：进入 **配置 → 渠道 → 新增渠道**，内置 **OpenAI / Google Gemini / 火山方舟 Ark** 预设，密钥仅保存在本机。
-- **可选 Rasgo 云端**：也可直接使用 [rasgoai.top](https://rasgoai.top)；进阶用户可通过环境变量 `RASGO_CLOUD_URL` 覆盖云端地址（默认 `https://rasgoai.top`）。
+- **可选 Rasgo 云端**：不想自己配置 API Key？可直接访问 [rasgoai.top](https://rasgoai.top) 使用官方在线版。
 - **本地离线增强（可选）**：抠图（BiRefNet / RMBG-2.0）、超分（Real-ESRGAN / HAT / OSEDiff）与 FFmpeg 安装步骤见 [LOCAL_MODELS.md](LOCAL_MODELS.md)。
 
 ## 交流与支持

@@ -138,7 +138,7 @@ The app binds to `127.0.0.1:3230` by default (automatically switches to `3240` /
 ### Model Configuration
 
 - **BYOK (Local)**: Open **Config → Channels → Add Channel**. Presets for **OpenAI / Google Gemini / Volcengine Ark** are built in. Keys stay strictly local.
-- **Optional Rasgo Cloud**: Use [rasgoai.top](https://rasgoai.top) directly. Advanced users can override the cloud endpoint via `RASGO_CLOUD_URL` (default: `https://rasgoai.top`).
+- **Optional Rasgo Cloud**: Don't want to manage API keys yourself? Use the hosted version directly at [rasgoai.top](https://rasgoai.top).
 - **Optional Local Models**: Setup instructions for matting (BiRefNet / RMBG-2.0), upscaling (Real-ESRGAN / HAT / OSEDiff), and FFmpeg are in [LOCAL_MODELS.md](LOCAL_MODELS.md).
 
 ## Community & Support
