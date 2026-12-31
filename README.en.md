@@ -69,6 +69,7 @@ Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)
 - **3D Multi-Angle & Lighting Stage**: Three.js-powered camera and lighting controls for precise composition
 - **Sketch-to-Image Draw Dialog**: Built-in lightweight canvas (7 shapes, resize/recolor, undo/redo) dropping straight into an image node
 - **Agent Memory & Brand Kits**: Keep visual rules and preferences consistent across canvases
+- **Local Usage Stats & Model Health**: Activity heatmap, model usage trends, per-tool call counts & latency, plus 10-call / 24h / 7d availability monitoring
 - **Large Canvas Performance & Themes**: Smooth pan/zoom at 1,000+ nodes, light/dark themes, and Chinese/English UI
 
 ## Product Tour

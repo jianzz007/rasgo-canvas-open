@@ -56,6 +56,7 @@ export function AccountMenu({ color, className, statsAsModal }: AccountMenuProps
     const items: ItemType[] = [
         { key: "user", disabled: true, label: <span className="font-medium">{userName}</span> },
         { type: "divider" },
+        { key: "stats", icon: <ChartColumn className="size-4" />, label: "使用统计", onClick: () => (statsAsModal ? setStatsOpen(true) : navigate("/stats")) },
         ...(features.psPlugin
             ? ([
                   { key: "api-token", icon: <Key className="size-4" />, label: "PS插件", onClick: () => setApiTokenOpen(true) },

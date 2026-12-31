@@ -509,6 +509,7 @@ export default function Dashboard() {
             icon: <Settings2 size={16} />,
             label: t("dashboard.preferences"),
         },
+        { key: "stats", icon: <ChartColumn size={16} />, label: "使用统计" },
         ...(userFeatures.psPlugin ? [{ key: "api-token", icon: <Key size={16} />, label: "PS插件" }] : []),
         ...(userFeatures.mcpAccess ? [{ key: "mcp", icon: <Plug size={16} />, label: "MCP 接入" }] : []),
         ...(isDesktopMode()

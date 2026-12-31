@@ -22,7 +22,7 @@ const DEFAULT_FEATURES = Object.freeze({
   shortFilm: true,
   mcpAccess: true,
   psPlugin: true,
-  usageStats: false,
+  usageStats: true,
   localEngine: true,
   cloudEngine: true,
   ownChannel: true,
