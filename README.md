@@ -12,6 +12,8 @@
 </p>
 
 <p align="center">
+  <strong>中文</strong> ·
+  <a href="README.en.md">English</a> ·
   <a href="https://rasgoai.top"><strong>在线体验</strong></a> ·
   <a href="#快速开始">本地一键启动</a> ·
   <a href="#核心能力">核心能力</a> ·

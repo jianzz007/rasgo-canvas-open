@@ -1,0 +1,159 @@
+<p align="center">
+  <img src="assets/rasgo-logo-dark-rounded.png" width="84" alt="Rasgo Canvas logo" />
+</p>
+
+<h1 align="center">Rasgo Canvas</h1>
+
+<p align="center"><strong>From generation and editing to final cut — create freely with AI agents.</strong></p>
+
+<p align="center">
+  An all-in-one, local-first AI visual workspace for both beginners and pros.<br />
+  Beginners get <strong>ready-to-use Image &amp; Video Workbenches</strong>; power users get an <strong>Infinite Canvas</strong> for node workflows, batch creation, native AI agents, and film production.
+</p>
+
+<p align="center">
+  <a href="README.md">中文</a> ·
+  <strong>English</strong> ·
+  <a href="https://rasgoai.top"><strong>Try Online</strong></a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#core-capabilities">Capabilities</a> ·
+  <a href="#community--support">Community</a> ·
+  <a href="LOCAL_MODELS.md">Local Models</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="LICENSE">ELv2</a>
+</p>
+
+- **Dual-track UX for everyone**: Generate immediately in the **Image / Video Workbenches** without learning node graphs — or switch to the **Infinite Canvas** for deep visual control and batch pipelines.
+- **Strong image generation → precision editing**: Inpainting / box-select edit, outpainting, background removal (BiRefNet / RMBG-2.0), super-resolution (Real-ESRGAN / HAT / OSEDiff), multi-angle, relighting/material editing, and layered SVG editing.
+- **Native Agent + MCP collaboration**: Built-in canvas Agent plans steps, builds nodes and links, invokes reusable skills, and runs generation. Includes `mcp-bridge/` to connect Claude Code, Codex, Cursor, and Trae.
+- **No login wall, BYOK local-first**: Bring your own **OpenAI / Google Gemini / Volcengine Ark** API keys with built-in model health monitoring — or use [rasgoai.top](https://rasgoai.top) with zero setup.
+
+<p align="center">
+  <img src="assets/screenshots/create.jpg" alt="Rasgo Canvas Home" width="100%" />
+</p>
+
+## What's New
+
+- **[v0.1.0](CHANGELOG.md)** — Initial Open Edition release (ELv2) with no-login local startup, multi-protocol BYOK channels, and live model health monitoring.
+- One-click **Copy prompt for AI Agent setup** for both the app and optional local matting / upscaling tools.
+- Full suite ready out of the box: **Image & Video Workbenches, Infinite Canvas, Smart Tools, Skills, Prompts, and Film Studio**.
+
+## Core Capabilities
+
+### 1. Image Generation to Precision Editing
+From prompt inspiration and text/image-to-image to **box-select inpainting, outpainting, AI matting (BiRefNet / RMBG-2.0), super-resolution (Real-ESRGAN / HAT / OSEDiff), multi-angle, lighting/material restyling, and layered SVG editing** — every edit spawns a new non-destructive canvas node for easy comparison.
+
+### 2. Native Agent + External MCP
+- **Built-in Canvas Agent**: Describe what you want in natural language; the Agent lays out nodes, wires references, applies reusable Skills, and triggers generation.
+- **External Agent (MCP)**: Connect Claude Code, Codex, Cursor, or Trae directly to the same canvas via `mcp-bridge/`.
+
+### 3. Beginner-Friendly & Pro-Grade
+- **For Beginners**: One-prompt home creation, clean **Image / Video Workbenches**, and a curated **Prompt Library**.
+- **For Power Users & Teams**: **Infinite Canvas** with character cards, batch tables, storyboard tables, version comparisons, and workflow templates.
+
+### 4. Optional Film Studio Pipeline
+Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)** for an end-to-end **Script → Characters & Scenes → Storyboard & Video → 4-track Timeline Export** workflow.
+
+## Product Tour
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/canvas.jpg" alt="Infinite Canvas" /></td>
+    <td width="50%"><img src="assets/screenshots/tools.jpg" alt="Smart Tools" /></td>
+  </tr>
+  <tr>
+    <td><b>Infinite Canvas (Pro)</b>: Free-form node graph, character/batch/storyboard cards, and live Agent collaboration.</td>
+    <td><b>Editing &amp; Smart Tools</b>: Inpaint, outpaint, matting, super-resolution, multi-angle, lighting/material, layered SVG.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/image.jpg" alt="Image Workbench" /></td>
+    <td width="50%"><img src="assets/screenshots/video.jpg" alt="Video Workbench" /></td>
+  </tr>
+  <tr>
+    <td><b>Image Workbench (Easy)</b>: Clean resolution, ratio, and reference controls with organized output history.</td>
+    <td><b>Video Workbench (Easy)</b>: First/last frame, image-to-video, ratio/duration presets, and task tracking.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/prompts.jpg" alt="Prompt Library" /></td>
+    <td width="50%"><img src="assets/screenshots/skills.jpg" alt="Skills Center" /></td>
+  </tr>
+  <tr>
+    <td><b>Prompt Library</b>: Curated visual prompts with one-click reuse.</td>
+    <td><b>Skills Center</b>: Reusable creative workflows and methods callable by your Agent.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/studio.jpg" alt="Film Studio" /></td>
+    <td width="50%"><img src="assets/screenshots/assets.jpg" alt="My Assets" /></td>
+  </tr>
+  <tr>
+    <td><b>Film Studio</b>: Script → assets → storyboard &amp; video → 4-track timeline export.</td>
+    <td><b>My Assets</b>: Unified local library shared across all canvases and workbenches.</td>
+  </tr>
+</table>
+
+### Multi-Protocol Channels & Model Health Monitoring
+
+<p align="center">
+  <img src="assets/screenshots/config.jpg" alt="Multi-protocol channel settings" width="100%" />
+</p>
+
+## Quick Start
+
+Requires **Node.js ≥ 22.5** (`ffmpeg`, matting, and upscaling engines are optional — see [LOCAL_MODELS.md](LOCAL_MODELS.md)).
+
+### Install with an AI Agent
+
+Paste this prompt into Claude Code / Codex / Cursor / Trae:
+
+```text
+Please clone and start Rasgo Canvas (https://github.com/jianzz007/rasgo-canvas-open): verify Node.js >= 22.5, install dependencies in both the root directory and canvas-app (canvas-app already includes .npmrc with legacy-peer-deps), build the frontend, start it in local no-login mode (HOST=127.0.0.1 RASGO_LOCAL_OPEN=1), and open the local URL.
+```
+
+### Windows
+
+```bash
+git clone https://github.com/jianzz007/rasgo-canvas-open.git
+cd rasgo-canvas-open
+# Double-click start.bat to install, build, and launch automatically
+```
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/jianzz007/rasgo-canvas-open.git
+cd rasgo-canvas-open
+chmod +x start.sh && ./start.sh
+```
+
+The app binds to `127.0.0.1:3230` by default (automatically switches to `3240` / `3250` if `3230` is busy).
+
+### Model Configuration
+
+- **BYOK (Local)**: Open **Config → Channels → Add Channel**. Presets for **OpenAI / Google Gemini / Volcengine Ark** are built in. Keys stay strictly local.
+- **Optional Rasgo Cloud**: Use [rasgoai.top](https://rasgoai.top) directly. Advanced users can override the cloud endpoint via `RASGO_CLOUD_URL` (default: `https://rasgoai.top`).
+- **Optional Local Models**: Setup instructions for matting (BiRefNet / RMBG-2.0), upscaling (Real-ESRGAN / HAT / OSEDiff), and FFmpeg are in [LOCAL_MODELS.md](LOCAL_MODELS.md).
+
+## Community & Support
+
+Join the **rasgoai QQ Group** (Group ID: `1138474699`) to share works, discuss workflows, and get help:
+
+<p align="center">
+  <img src="assets/qq-group.png" alt="rasgoai QQ Group QR Code (ID: 1138474699)" width="240" />
+</p>
+
+Bug reports and feature requests are welcome via [GitHub Issues](https://github.com/jianzz007/rasgo-canvas-open/issues) (never paste API keys or private data).
+
+### Commercial Licensing & Partnerships
+
+Free for personal and internal enterprise self-hosting. For **commercial hosted licensing, custom development, or compute/API sponsorship partnerships**, contact: **jianzz0508@gmail.com**.
+
+## Security
+
+- Intended for **local, single-user, or trusted-network** environments by default. Do not expose directly to the public internet without HTTPS, reverse-proxy authentication, and strict CORS limits.
+- Report vulnerabilities privately to **jianzz0508@gmail.com** (see [SECURITY.md](SECURITY.md)).
+
+## License & Notices
+
+Licensed under the [Elastic License 2.0 (ELv2)](LICENSE) (**Source-Available**): free to use, copy, modify, and self-host internally; **prohibited to provide as a hosted or managed SaaS service to third parties**.
+
+Third-party and upstream copyright notices are preserved in [NOTICE](NOTICE).
