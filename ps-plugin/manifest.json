@@ -1,7 +1,7 @@
 {
   "id": "com.rasgo.canvas.psplugin",
   "name": "Rasgo 生图",
-  "version": "0.3.21",
+  "version": "0.3.22",
   "main": "index.html",
   "manifestVersion": 4,
   "host": [

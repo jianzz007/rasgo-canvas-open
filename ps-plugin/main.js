@@ -15,7 +15,7 @@
 // 参数口径对齐 server/aiGateway.js 的 generations handler：
 //   size=像素串、resolution=大写 1K/2K/4K、quality 非 auto 才传、n=张数；
 //   不做透明背景（主生成轨不透传 background，0.2.1 起面板不再提供该选项）。
-const PLUGIN_VERSION = '0.3.21'
+const PLUGIN_VERSION = '0.3.22'
 
 const LS_BASE = 'rasgo.baseUrl'
 const LS_TOKEN = 'rasgo.token'
@@ -27,12 +27,14 @@ const GEN_TIMEOUT_MS = 150000
 const GEN_TIMEOUT_S = GEN_TIMEOUT_MS / 1000
 
 // ── 尺寸常量与换算（与 canvas-app/src/services/api/image.ts 同源）──
-const RESOLUTION_LONG_EDGE = { '1k': 1024, '2k': 2048, '4k': 3840 }
+const RESOLUTION_LONG_EDGE = { '512': 512, '1k': 1024, '2k': 2048, '4k': 3840, '8k': 7680 }
 const DEFAULT_SHORT_SIDE = 1024
 const SIZE_STEP = 16
 const MIN_PIXELS = 655360
 const MAX_PIXELS = 8294400
 const MAX_EDGE = 3840
+const MAX_PIXELS_8K = 33177600
+const MAX_EDGE_8K = 7680
 const MAX_RATIO = 3
 
 // 与画布 aspectOptions 一致（3:2 已删 2026-10-27，别加回来）。
@@ -48,9 +50,11 @@ const ASPECT_OPTIONS = [
 ]
 const QUALITY_OPTIONS = ['auto', 'high', 'medium', 'low']
 const QUALITY_LABELS = { auto: '自动', high: '高', medium: '中', low: '低' }
-const RESOLUTION_OPTIONS = ['auto', '1k', '2k', '4k']
-const RESOLUTION_LABELS = { auto: '自动', '1k': '1k', '2k': '2k', '4k': '4k' }
+const DEFAULT_RESOLUTION_OPTIONS = ['auto', '1k', '2k', '4k']
+const ALL_RESOLUTION_OPTIONS = ['auto', '512', '1k', '2k', '4k', '8k']
+const RESOLUTION_LABELS = { auto: '自动', '512': '512', '1k': '1k', '2k': '2k', '4k': '4k', '8k': '8k' }
 const COUNT_OPTIONS = [1, 2, 3, 4]
+let imageModelMeta = {}
 
 // ── 模式与工具接口（0.3.0）：文生图 / 图生图 / 超分 / 抠图 ──
 // 文生图走既有 generations（界面零改动）；图生图/超分/抠图调各自接口，产物都插入新图层。
@@ -139,11 +143,14 @@ function resolveRatioSize(resolution, ratio) {
   const rh = parts[1]
   const isLandscape = rw >= rh
   const longRatio = isLandscape ? rw / rh : rh / rw
-  const target = RESOLUTION_LONG_EDGE[String(resolution || '').toLowerCase()]
+  const resKey = String(resolution || '').toLowerCase()
+  const target = RESOLUTION_LONG_EDGE[resKey]
+  const capEdge = resKey === '8k' ? MAX_EDGE_8K : MAX_EDGE
+  const capPixels = resKey === '8k' ? MAX_PIXELS_8K : MAX_PIXELS
   let longSide
   if (target) {
     const min = ceilStep(Math.sqrt(MIN_PIXELS * longRatio))
-    const max = floorStep(Math.min(Math.sqrt(MAX_PIXELS * longRatio), MAX_EDGE))
+    const max = floorStep(Math.min(Math.sqrt(capPixels * longRatio), capEdge))
     longSide = Math.min(Math.max(floorStep(target), min), max)
   } else {
     longSide = roundStep(DEFAULT_SHORT_SIDE * longRatio)
@@ -153,12 +160,14 @@ function resolveRatioSize(resolution, ratio) {
 }
 
 /** 手输 W/H 的钳制（clampImageSize 移植：16 步进取整、只缩不放、比例≤3、像素上下限）。 */
-function clampSize(width, height) {
+function clampSize(width, height, allow8k) {
   let w = Math.max(SIZE_STEP, roundStep(width))
   let h = Math.max(SIZE_STEP, roundStep(height))
   const ratio = w / h
   if (ratio > MAX_RATIO || ratio < 1 / MAX_RATIO) throw new Error('宽高比不能超过 3:1')
-  const scale = Math.min(1, MAX_EDGE / Math.max(w, h), Math.sqrt(MAX_PIXELS / (w * h)))
+  const capEdge = allow8k ? MAX_EDGE_8K : MAX_EDGE
+  const capPixels = allow8k ? MAX_PIXELS_8K : MAX_PIXELS
+  const scale = Math.min(1, capEdge / Math.max(w, h), Math.sqrt(capPixels / (w * h)))
   if (scale < 1) {
     w = Math.max(SIZE_STEP, floorStep(w * scale))
     h = Math.max(SIZE_STEP, floorStep(h * scale))
@@ -172,7 +181,7 @@ const els = {}
 function cacheEls() {
   const ids = ['toggleSettings', 'settingsBox', 'baseUrl', 'token', 'toggleToken', 'saveSettings', 'testConn',
     'model', 'modelPicker', 'modelPickerBtn', 'modelPickerLabel', 'modelPickerArrow', 'modelPickerMenu', 'modelPickerSearch', 'modelPickerList',
-    'prompt', 'clearPrompt', 'qualityPills', 'resolutionPills', 'align16', 'dimW', 'dimH', 'aspectGrid',
+    'prompt', 'clearPrompt', 'qualityPills', 'resolutionGroup', 'resolutionPills', 'align16', 'dimW', 'dimH', 'aspectGrid',
     'countPills', 'generate', 'genSpinner', 'genLabel', 'statusCloud', 'statusLocal', 'balance', 'pluginVersion',
     'modePills', 'modelField', 'promptField', 't2iSection', 'upscaleSection', 'mattingSection',
     'upscaleModel', 'upscalePicker', 'upscalePickerBtn', 'upscalePickerLabel', 'upscalePickerArrow', 'upscalePickerMenu', 'upscalePickerList',
@@ -215,7 +224,7 @@ function loadImgState() {
     const parsed = JSON.parse(raw)
     if (parsed && typeof parsed === 'object') {
       if (QUALITY_OPTIONS.indexOf(parsed.quality) !== -1) img.quality = parsed.quality
-      if (RESOLUTION_OPTIONS.indexOf(parsed.resolution) !== -1) img.resolution = parsed.resolution
+      if (ALL_RESOLUTION_OPTIONS.indexOf(parsed.resolution) !== -1) img.resolution = parsed.resolution
       if (typeof parsed.size === 'string' && parsed.size) img.size = parsed.size
       if (typeof parsed.align16 === 'boolean') img.align16 = parsed.align16
       if (COUNT_OPTIONS.indexOf(parsed.count) !== -1) img.count = parsed.count
@@ -741,10 +750,50 @@ function entryRouteValue(entry) {
   return ref ? `${name}（${ref}）` : name
 }
 
+function activeImageModelMeta() {
+  const route = els.model ? String(els.model.value || '').trim() : ''
+  return imageModelMeta[route] || null
+}
+
+function allowedResolutionsForModel(meta) {
+  const spec = meta && meta.imageSpec
+  if (spec && !spec.metaOnly) {
+    if (spec.resolutions === null) return null
+    if (Array.isArray(spec.resolutions)) {
+      const seen = {}
+      const out = []
+      for (const r of spec.resolutions) {
+        const key = String(r || '').trim().toLowerCase()
+        if (ALL_RESOLUTION_OPTIONS.indexOf(key) !== -1 && !seen[key]) {
+          seen[key] = true
+          out.push(key)
+        }
+      }
+      return out.length ? out : null
+    }
+  }
+  const bare = String((meta && meta.baseName) || baseModelName(els.model && els.model.value) || '').toLowerCase()
+  if (bare.indexOf('nano-banana-3') !== -1 || bare.indexOf('nano3') !== -1) {
+    return ['auto', '1k', '2k', '4k', '8k']
+  }
+  return DEFAULT_RESOLUTION_OPTIONS
+}
+
+function clampResolutionToModel(value, allowed, meta) {
+  if (!allowed || !allowed.length) return 'auto'
+  const v = String(value || 'auto').trim().toLowerCase()
+  if (allowed.indexOf(v) !== -1) return v
+  if (v === '8k' && allowed.indexOf('4k') !== -1) return '4k'
+  const def = meta && meta.imageSpec && String(meta.imageSpec.defaultResolution || '').trim().toLowerCase()
+  if (def && allowed.indexOf(def) !== -1) return def
+  return allowed.indexOf('auto') !== -1 ? 'auto' : allowed[0]
+}
+
 function pickImageModels(entries) {
   const rows = []
   const seenRoutes = {}
   const baseLabelCounts = {}
+  const nextMeta = {}
   for (const entry of entries || []) {
     const caps = entry && entry.caps
     if (!Array.isArray(caps) || caps.indexOf('image') === -1) continue
@@ -755,8 +804,15 @@ function pickImageModels(entries) {
     if (!baseLabel) continue
     seenRoutes[route] = true
     baseLabelCounts[baseLabel] = (baseLabelCounts[baseLabel] || 0) + 1
+    nextMeta[route] = {
+      name: String((entry && entry.name) || '').trim(),
+      baseName: baseModelName((entry && entry.name) || ''),
+      imageSpec: (entry && entry.imageSpec && typeof entry.imageSpec === 'object') ? entry.imageSpec : null,
+      protocol: String((entry && entry.protocol) || '').trim().toLowerCase(),
+    }
     rows.push({ name: route, rawLabel, baseLabel })
   }
+  imageModelMeta = nextMeta
   const seenShown = {}
   return rows.map((row) => {
     let label = baseLabelCounts[row.baseLabel] > 1 ? row.rawLabel : row.baseLabel
@@ -804,6 +860,7 @@ function applyModels(entries) {
   }
   els.model.value = target
   syncPickerData('model', imageEntries.map((e) => ({ value: e.name, label: e.label, sub: '', disabled: false })), '')
+  renderImgSettings()
   return imageEntries.length
 }
 
@@ -927,7 +984,7 @@ function renderPicker(key) {
     if (!item.disabled) {
       row.addEventListener('click', () => {
         if (p.select) p.select.value = item.value
-        if (key === 'model') safeStorage.set(LS_MODEL, item.value)
+        if (key === 'model') { safeStorage.set(LS_MODEL, item.value); renderImgSettings() }
         if (key === 'upscale') renderUpscaleHint()
         if (key === 'matting') renderMattingHint()
         st.open = false
@@ -1045,9 +1102,22 @@ function renderImgSettings() {
   renderPills(els.qualityPills, QUALITY_OPTIONS, img.quality, QUALITY_LABELS, (value) => {
     img.quality = value; saveImgState(); renderImgSettings()
   })
-  renderPills(els.resolutionPills, RESOLUTION_OPTIONS, img.resolution, RESOLUTION_LABELS, (value) => {
-    img.resolution = value; saveImgState(); renderImgSettings()
-  })
+  const meta = activeImageModelMeta()
+  const allowedRes = allowedResolutionsForModel(meta)
+  if (!allowedRes || !allowedRes.length) {
+    if (els.resolutionGroup) els.resolutionGroup.classList.add('hidden')
+    img.resolution = 'auto'
+  } else {
+    if (els.resolutionGroup) els.resolutionGroup.classList.remove('hidden')
+    const clampedRes = clampResolutionToModel(img.resolution, allowedRes, meta)
+    if (clampedRes !== img.resolution) {
+      img.resolution = clampedRes
+      saveImgState()
+    }
+    renderPills(els.resolutionPills, allowedRes, img.resolution, RESOLUTION_LABELS, (value) => {
+      img.resolution = value; saveImgState(); renderImgSettings()
+    })
+  }
   renderPills(els.countPills, COUNT_OPTIONS, img.count, null, (value) => {
     img.count = value; saveImgState(); renderImgSettings()
   })
@@ -2856,15 +2926,19 @@ function commitDimension(key, raw) {
 /** 请求体组装：口径见文件头注释。 */
 function buildRequestBody(model, prompt) {
   const body = { model, prompt, n: img.count }
+  const meta = activeImageModelMeta()
+  const allowedRes = allowedResolutionsForModel(meta)
+  const effectiveRes = allowedRes ? clampResolutionToModel(img.resolution, allowedRes, meta) : 'auto'
   if (img.quality !== 'auto') body.quality = img.quality
-  if (img.resolution !== 'auto') body.resolution = img.resolution.toUpperCase()
+  if (allowedRes && effectiveRes !== 'auto') body.resolution = effectiveRes.toUpperCase()
   if (img.size !== 'auto') {
     if (img.size.indexOf(':') !== -1) {
-      body.size = resolveRatioSize(img.resolution, img.size)
+      body.size = resolveRatioSize(effectiveRes, img.size)
     } else {
       const dims = parseSizeText(img.size)
       if (dims) {
-        const safe = clampSize(dims.width, dims.height)
+        const allow8k = Boolean(allowedRes && allowedRes.indexOf('8k') !== -1)
+        const safe = clampSize(dims.width, dims.height, allow8k)
         body.size = `${safe.width}x${safe.height}`
       }
     }
@@ -3080,7 +3154,7 @@ function bindEvents() {
   const persistSettings = () => { saveSettings() }
   if (els.baseUrl) { els.baseUrl.addEventListener('change', persistSettings); els.baseUrl.addEventListener('blur', persistSettings) }
   if (els.token) { els.token.addEventListener('change', persistSettings); els.token.addEventListener('blur', persistSettings) }
-  els.model.addEventListener('change', () => { safeStorage.set(LS_MODEL, els.model.value); renderPicker('model') })
+  els.model.addEventListener('change', () => { safeStorage.set(LS_MODEL, els.model.value); renderPicker('model'); renderImgSettings() })
   if (els.modelPickerBtn) els.modelPickerBtn.addEventListener('click', () => togglePicker('model'))
   if (els.upscalePickerBtn) els.upscalePickerBtn.addEventListener('click', () => togglePicker('upscale'))
   if (els.mattingPickerBtn) els.mattingPickerBtn.addEventListener('click', () => togglePicker('matting'))
