@@ -1,0 +1,21 @@
+name: 功能建议 (Feature Request)
+about: 提议新功能、新模型协议或体验优化
+title: "[Feature] "
+labels: enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么创作痛点？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望的解决方案或交互方式
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 参考案例或补充截图（可选）

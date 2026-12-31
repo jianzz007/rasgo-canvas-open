@@ -1,0 +1,35 @@
+name: 问题反馈 (Bug Report)
+about: 反馈使用中遇到的报错、界面异常或兼容性问题
+title: "[Bug] "
+labels: bug
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量提供复现步骤，**切勿粘贴任何 API Key、Cookie 或 `.env` 文件内容**。
+  - type: dropdown
+    id: env
+    attributes:
+      label: 运行环境
+      options:
+        - 本地运行（Windows / start.bat）
+        - 本地运行（macOS / Linux / start.sh）
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: node_ver
+    attributes:
+      label: Node.js 版本
+      placeholder: 例如 v22.12.0 或 v24.18.1
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与现象
+      placeholder: 1. 打开 ...\n2. 点击 ...\n3. 出现报错或异常：...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错信息 / 控制台日志（请先脱敏）
+      render: shell
