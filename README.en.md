@@ -149,12 +149,12 @@ The app binds to `127.0.0.1:3230` by default (automatically switches to `3240` /
 ### Model Configuration
 
 - **BYOK (Local)**: Open **Config → Channels → Add Channel**. Presets for **OpenAI / Google Gemini / Volcengine Ark** are built in. Keys stay strictly local.
-- **Optional Rasgo Cloud**: Don't want to manage API keys yourself? Use the hosted version directly at [rasgoai.top/create](https://rasgoai.top/create).
+- **Optional Rasgo Cloud**: Don't want to manage API keys yourself? Use the hosted version directly at [rasgoai.top/create](https://rasgoai.top/create) (register and join our QQ Group `1138474699` to request free trial credits).
 - **Optional Local Models**: Setup instructions for matting (BiRefNet / RMBG-2.0), upscaling (Real-ESRGAN / HAT / OSEDiff), and FFmpeg are in [LOCAL_MODELS.md](LOCAL_MODELS.md).
 
 ## Community & Support
 
-Join the **rasgoai QQ Group** (Group ID: `1138474699`) to share works, discuss workflows, and get help:
+Join the **rasgoai QQ Group** (Group ID: `1138474699`) to share works, discuss workflows, and get help. **New users of the hosted version can request free trial credits in the group after signing up:**
 
 <p align="center">
   <img src="assets/qq-group.png" alt="rasgoai QQ Group QR Code (ID: 1138474699)" width="240" />
