@@ -156,7 +156,7 @@ chmod +x start.sh && ./start.sh
 
 ## 交流与支持
 
-欢迎加入 **rasgoai 交流群**（群号：`1138474699`）交流玩法、反馈问题与分享作品；**在线版注册用户入群联系群主可领取体验积分**：
+欢迎加入 **rasgoai 交流群**（群号：`1138474699`）交流玩法、反馈问题与分享作品：
 
 <p align="center">
   <img src="assets/qq-group.png" alt="rasgoai QQ 交流群二维码（群号：1138474699）" width="240" />

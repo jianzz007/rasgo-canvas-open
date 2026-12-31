@@ -155,7 +155,7 @@ The app binds to `127.0.0.1:3230` by default (automatically switches to `3240` /
 
 ## Community & Support
 
-Join the **rasgoai QQ Group** (Group ID: `1138474699`) to share works, discuss workflows, and get help. **New users of the hosted version can request free trial credits in the group after signing up:**
+Join the **rasgoai QQ Group** (Group ID: `1138474699`) to share works, discuss workflows, and get help:
 
 <p align="center">
   <img src="assets/qq-group.png" alt="rasgoai QQ Group QR Code (ID: 1138474699)" width="240" />
