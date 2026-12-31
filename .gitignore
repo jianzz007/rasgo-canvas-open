@@ -9,6 +9,7 @@ mcp-bridge/data/
 .env.local
 *.log
 *.bak*
+*.tsbuildinfo
 .DS_Store
 Thumbs.db
 tools/ffmpeg/
