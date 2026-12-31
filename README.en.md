@@ -106,23 +106,15 @@ Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)
     <td><b>Film Studio</b>: Script → assets → storyboard &amp; video → 4-track timeline export.</td>
     <td><b>My Assets</b>: Unified local library shared across all canvases and workbenches.</td>
   </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/ps-plugin-card.jpg" alt="Rasgo Photoshop Plugin" /></td>
+    <td width="50%"><img src="assets/screenshots/config.jpg" alt="Multi-protocol channel settings" /></td>
+  </tr>
+  <tr>
+    <td><b>Photoshop Plugin (UXP)</b>: Layer-level text/image-to-image, outpaint, upscale &amp; matting (4K / 16x alignment).</td>
+    <td><b>Multi-Protocol Channels &amp; Health</b>: OpenAI / Google Gemini / Volcengine Ark presets, keys stay strictly local.</td>
+  </tr>
 </table>
-
-### Native Adobe Photoshop Plugin (UXP)
-
-<p align="center">
-  <img src="assets/screenshots/ps-plugin.png" alt="Rasgo Photoshop Plugin" width="300" />
-</p>
-
-<p align="center">
-  <sub>Generate, edit, outpaint, upscale, and remove backgrounds directly inside Photoshop (4K / 16-multiple alignment / active layer detection)</sub>
-</p>
-
-### Multi-Protocol Channels & Model Health Monitoring
-
-<p align="center">
-  <img src="assets/screenshots/config.jpg" alt="Multi-protocol channel settings" width="100%" />
-</p>
 
 ## Quick Start
 

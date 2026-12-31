@@ -106,23 +106,15 @@
     <td><b>成片工坊</b>：剧本 → 角色场景 → 分镜视频 → 四轨轻量时间轴导出成片。</td>
     <td><b>我的资产</b>：生成结果与上传素材集中归档，跨画布、跨工作台复用。</td>
   </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/ps-plugin-card.jpg" alt="Rasgo Photoshop 插件界面" /></td>
+    <td width="50%"><img src="assets/screenshots/config.jpg" alt="多协议模型渠道配置" /></td>
+  </tr>
+  <tr>
+    <td><b>Photoshop 原生插件（UXP）</b>：图层直连文生图、图生图、扩图、超分与抠图（4K / 16 倍数对齐）。</td>
+    <td><b>多协议渠道与可用率监控</b>：内置 OpenAI / Google Gemini / 火山方舟 Ark 预设，密钥仅存本机。</td>
+  </tr>
 </table>
-
-### Adobe Photoshop 原生插件（UXP）
-
-<p align="center">
-  <img src="assets/screenshots/ps-plugin.png" alt="Rasgo Photoshop 插件界面" width="300" />
-</p>
-
-<p align="center">
-  <sub>无需切换窗口，直接在 Photoshop 内完成文生图、图生图、扩图、超分与抠图（4K / 16 倍数对齐 / 图层尺寸自动读取）</sub>
-</p>
-
-### 多协议渠道配置与模型可用率监控
-
-<p align="center">
-  <img src="assets/screenshots/config.jpg" alt="多协议模型渠道配置" width="100%" />
-</p>
 
 ## 快速开始
 
