@@ -59,18 +59,27 @@ From prompt inspiration and text/image-to-image to **box-select inpainting, outp
 - **For Beginners**: One-prompt home creation, clean **Image / Video Workbenches**, and a curated **Prompt Library**.
 - **For Power Users & Teams**: **Infinite Canvas** with character cards, batch tables, storyboard tables, version comparisons, and workflow templates.
 
-### 4. Optional Film Studio Pipeline
+### 4. Native Adobe Photoshop Plugin (UXP)
+Stay inside Photoshop: run **Text-to-Image, Image-to-Image, Outpaint, Super-Resolution, and Background Removal** directly against your active layer, with automatic layer dimensions, 4K output, 16-multiple alignment, aspect presets, and batch generation (connect via `API Token` to your local server or Rasgo Cloud).
+
+### 5. Optional Film Studio Pipeline
 Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)** for an end-to-end **Script → Characters & Scenes → Storyboard & Video → 4-track Timeline Export** workflow.
+
+### More Standout Features
+- **3D Multi-Angle & Lighting Stage**: Three.js-powered camera and lighting controls for precise composition
+- **Sketch-to-Image Draw Dialog**: Built-in lightweight canvas (7 shapes, resize/recolor, undo/redo) dropping straight into an image node
+- **Agent Memory & Brand Kits**: Keep visual rules and preferences consistent across canvases
+- **Large Canvas Performance & Themes**: Smooth pan/zoom at 1,000+ nodes, light/dark themes, and Chinese/English UI
 
 ## Product Tour
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screenshots/canvas.jpg" alt="Infinite Canvas" /></td>
+    <td width="50%"><img src="assets/screenshots/canvas.jpg" alt="Infinite Canvas with Agent" /></td>
     <td width="50%"><img src="assets/screenshots/tools.jpg" alt="Smart Tools" /></td>
   </tr>
   <tr>
-    <td><b>Infinite Canvas (Pro)</b>: Free-form node graph, character/batch/storyboard cards, and live Agent collaboration.</td>
+    <td><b>Infinite Canvas + Agent in Action</b>: Character sheets → 8 wired storyboard frames → generated videos with live Agent reasoning.</td>
     <td><b>Editing &amp; Smart Tools</b>: Inpaint, outpaint, matting, super-resolution, multi-angle, lighting/material, layered SVG.</td>
   </tr>
   <tr>
@@ -98,6 +107,16 @@ Need a full short film or episodic sequence? Switch to **Film Studio (`/studio`)
     <td><b>My Assets</b>: Unified local library shared across all canvases and workbenches.</td>
   </tr>
 </table>
+
+### Native Adobe Photoshop Plugin (UXP)
+
+<p align="center">
+  <img src="assets/screenshots/ps-plugin.png" alt="Rasgo Photoshop Plugin" width="300" />
+</p>
+
+<p align="center">
+  <sub>Generate, edit, outpaint, upscale, and remove backgrounds directly inside Photoshop (4K / 16-multiple alignment / active layer detection)</sub>
+</p>
 
 ### Multi-Protocol Channels & Model Health Monitoring
 
