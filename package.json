@@ -1,0 +1,23 @@
+{
+  "name": "canvas-standalone",
+  "version": "1.0.0",
+  "description": "Rasgo Canvas 无限画布独立版（React 前端 + Express 服务端 + 内置 AI 网关）",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "fetch:meigen": "node scripts/meigen-fetch.cjs"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "compression": "^1.8.2",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.35.4",
+    "ws": "^8.18.0"
+  }
+}

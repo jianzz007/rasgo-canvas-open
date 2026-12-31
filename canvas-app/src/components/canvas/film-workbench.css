@@ -1,0 +1,1054 @@
+/* 成片工作台 v2 —— 严格对齐全站中性灰双模式规范（无遗留暗紫 #7877c6） */
+.fw-overlay {
+    --fw-bg: #101114;
+    --fw-panel: #16171b;
+    --fw-panel2: rgba(255, 255, 255, 0.045);
+    --fw-elev: rgba(255, 255, 255, 0.09);
+    --fw-hover: rgba(255, 255, 255, 0.065);
+    --fw-border: rgba(255, 255, 255, 0.08);
+    --fw-border-strong: rgba(255, 255, 255, 0.16);
+    --fw-fg: #eceef2;
+    --fw-muted: #9ba0ad;
+    --fw-faint: #6c717e;
+    --fw-primary-bg: #fafafa;
+    --fw-primary-fg: #141414;
+    --fw-stage-bg: #0a0a0d;
+    --fw-red: #ef4444;
+    --fw-green: #10b981;
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 10px;
+    --r-xl: 12px;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: var(--fw-bg);
+    color: var(--fw-fg);
+    font-family: Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    overflow: hidden;
+}
+
+.fw-overlay.is-light {
+    --fw-bg: #f4f5f7;
+    --fw-panel: #ffffff;
+    --fw-panel2: #f6f7f9;
+    --fw-elev: #eceef2;
+    --fw-hover: rgba(0, 0, 0, 0.045);
+    --fw-border: rgba(0, 0, 0, 0.075);
+    --fw-border-strong: rgba(0, 0, 0, 0.14);
+    --fw-fg: #141414;
+    --fw-muted: #525252;
+    --fw-faint: #737373;
+    --fw-primary-bg: #171717;
+    --fw-primary-fg: #fafafa;
+    --fw-stage-bg: #101114;
+}
+
+.fw-overlay * {
+    box-sizing: border-box;
+}
+
+/* ---------- 顶栏 ---------- */
+.fw-top {
+    height: 52px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--fw-border);
+    background: var(--fw-panel);
+    flex: none;
+}
+.fw-top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.fw-brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-md);
+    background: var(--fw-elev);
+    color: var(--fw-fg);
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+.fw-projname {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    color: var(--fw-fg);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 8px;
+    min-width: 120px;
+    max-width: 260px;
+    outline: none;
+}
+.fw-projname:hover {
+    background: var(--fw-panel2);
+}
+.fw-projname:focus {
+    background: var(--fw-panel2);
+    border-color: var(--fw-border-strong);
+}
+.fw-saved {
+    font-size: 11px;
+    color: var(--fw-faint);
+    white-space: nowrap;
+}
+.fw-top-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.fw-top-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+.fw-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-sm);
+    border: none;
+    background: transparent;
+    color: var(--fw-muted);
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+}
+.fw-icon-btn:hover:not(:disabled) {
+    background: var(--fw-hover);
+    color: var(--fw-fg);
+}
+.fw-icon-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+.fw-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--fw-border);
+    margin: 0 2px;
+}
+.fw-top-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: none;
+    background: var(--fw-panel2);
+    color: var(--fw-fg);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 150ms ease;
+}
+.fw-top-btn:hover {
+    background: var(--fw-elev);
+}
+
+/* ---------- 三栏主体 ---------- */
+.fw-body {
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+.fw-col {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--fw-panel);
+}
+.fw-col.left {
+    flex: 0 0 296px;
+    width: 296px;
+    border-right: 1px solid var(--fw-border);
+}
+.fw-col.center {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--fw-bg);
+}
+.fw-col.right {
+    flex: 0 0 328px;
+    width: 328px;
+    border-left: 1px solid var(--fw-border);
+    transition: flex-basis 180ms ease, width 180ms ease, opacity 160ms ease;
+}
+.fw-body.no-right .fw-col.right {
+    flex-basis: 0;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    border-left: none;
+}
+
+.fw-left-head {
+    padding: 10px 10px 8px;
+    border-bottom: 1px solid var(--fw-border);
+}
+.fw-batch-strip {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-bottom: 1px solid var(--fw-border);
+}
+.fw-batch-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.fw-chip-btn {
+    flex: 1;
+    height: 26px;
+    border-radius: 7px;
+    border: none;
+    background: var(--fw-panel2);
+    color: var(--fw-fg);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background 150ms ease, opacity 150ms ease;
+}
+.fw-chip-btn:hover:not(:disabled) {
+    background: var(--fw-elev);
+}
+.fw-chip-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.fw-chip-btn.danger {
+    background: rgba(239, 68, 68, 0.16);
+    color: #ef4444;
+}
+
+.fw-queue-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: var(--r-md);
+    background: var(--fw-panel2);
+}
+.fw-queue-progress {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--fw-elev);
+    overflow: hidden;
+}
+.fw-queue-progress span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--fw-primary-bg);
+    transition: width 260ms ease;
+}
+.fw-queue-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--fw-muted);
+}
+
+.fw-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* 镜头卡 */
+.fw-shot {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px 68px 1fr;
+    gap: 9px;
+    align-items: center;
+    padding: 7px 8px;
+    border-radius: var(--r-lg);
+    background: var(--fw-panel2);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+.fw-shot:hover {
+    background: var(--fw-hover);
+}
+.fw-shot.active {
+    border-color: var(--fw-fg);
+    background: var(--fw-hover);
+}
+.fw-shot-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--fw-faint);
+    text-align: center;
+}
+.fw-thumb {
+    position: relative;
+    width: 68px;
+    height: 38px;
+    border-radius: 6px;
+    clip-path: inset(0 round 6px);
+    background: rgba(0, 0, 0, 0.28);
+    display: grid;
+    place-items: center;
+    color: var(--fw-faint);
+    overflow: hidden;
+}
+.fw-thumb img,
+.fw-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.fw-shot-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.fw-shot-desc {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fw-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fw-shot-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    color: var(--fw-muted);
+    font-variant-numeric: tabular-nums;
+}
+.fw-badge-vid {
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 15px;
+    background: rgba(16, 185, 129, 0.18);
+    color: #10b981;
+}
+.fw-kf-chip {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    line-height: 15px;
+}
+.fw-kf-chip.queued {
+    background: var(--fw-elev);
+    color: var(--fw-muted);
+}
+.fw-kf-chip.running {
+    background: var(--fw-primary-bg);
+    color: var(--fw-primary-fg);
+}
+.fw-kf-chip.error {
+    background: rgba(239, 68, 68, 0.18);
+    color: #ef4444;
+}
+.fw-shot-del {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--fw-faint);
+    display: none;
+    place-items: center;
+    cursor: pointer;
+}
+.fw-shot:hover .fw-shot-del {
+    display: grid;
+}
+.fw-shot-del:hover {
+    background: rgba(239, 68, 68, 0.16);
+    color: #ef4444;
+}
+
+/* 角色/场景卡 */
+.fw-entity {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 9px;
+    align-items: center;
+    padding: 7px 8px;
+    border-radius: var(--r-lg);
+    border: 1.5px solid transparent;
+    background: var(--fw-panel2);
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+.fw-entity:hover {
+    background: var(--fw-hover);
+}
+.fw-entity.active {
+    border-color: var(--fw-fg);
+}
+.fw-ref {
+    width: 40px;
+    height: 40px;
+    border-radius: 7px;
+    clip-path: inset(0 round 7px);
+    background: rgba(0, 0, 0, 0.2);
+    display: grid;
+    place-items: center;
+    color: var(--fw-faint);
+    overflow: hidden;
+}
+.fw-ref img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+.fw-entity-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fw-fg);
+}
+.fw-entity-desc {
+    font-size: 10.5px;
+    color: var(--fw-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fw-add-foot {
+    padding: 8px 10px;
+    border-top: 1px solid var(--fw-border);
+}
+.fw-add {
+    width: 100%;
+    height: 32px;
+    border-radius: var(--r-md);
+    border: 1px dashed var(--fw-border-strong);
+    background: transparent;
+    color: var(--fw-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+.fw-add:hover {
+    color: var(--fw-fg);
+    border-color: var(--fw-fg);
+    background: var(--fw-panel2);
+}
+
+.fw-empty-hint {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--fw-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ---------- 中：预览舞台 ---------- */
+.fw-preview-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 28px;
+}
+.fw-stage {
+    position: relative;
+    background: var(--fw-stage-bg);
+    border-radius: 12px;
+    clip-path: inset(0 round 12px);
+    border: 1px solid var(--fw-border);
+    overflow: hidden;
+    max-width: 100%;
+    max-height: 100%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    transition: aspect-ratio 200ms ease;
+}
+.fw-stage img,
+.fw-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.fw-stage-empty {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.8;
+}
+.fw-sub-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 7%;
+    transform: translateX(-50%);
+    max-width: 88%;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+    pointer-events: none;
+    white-space: pre-line;
+}
+.fw-stage-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(15, 15, 18, 0.72);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+}
+
+.fw-preview-bar {
+    flex: none;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    border-top: 1px solid var(--fw-border);
+    background: var(--fw-panel);
+}
+.fw-play {
+    width: 30px;
+    height: 30px;
+    border-radius: 99px;
+    border: none;
+    background: var(--fw-primary-bg);
+    color: var(--fw-primary-fg);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+    transition: opacity 150ms ease;
+}
+.fw-play:hover {
+    opacity: 0.9;
+}
+.fw-play:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.fw-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--fw-muted);
+    font-variant-numeric: tabular-nums;
+}
+.fw-shotname {
+    font-size: 12px;
+    color: var(--fw-muted);
+    margin-left: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 48%;
+}
+
+/* 空态 */
+.fw-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 32px;
+    text-align: center;
+    color: #eceef2;
+}
+.fw-empty-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+.fw-empty-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ---------- 通用按钮 ---------- */
+.fw-btn {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--fw-border-strong);
+    background: transparent;
+    color: var(--fw-fg);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background 150ms ease, opacity 150ms ease;
+}
+.fw-btn:hover:not(:disabled) {
+    background: var(--fw-panel2);
+}
+.fw-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.fw-btn.primary {
+    background: var(--fw-primary-bg);
+    color: var(--fw-primary-fg);
+    border: none;
+    font-weight: 600;
+}
+.fw-btn.primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+.fw-btn.danger {
+    background: transparent;
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.35);
+}
+.fw-btn.danger:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* ---------- 右：属性栏 ---------- */
+.fw-right-head {
+    height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--fw-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.fw-right-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.fw-card-soft {
+    border-radius: 12px;
+    padding: 11px 12px;
+    background: var(--fw-panel2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.fw-refpick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.fw-refbig {
+    width: 68px;
+    height: 52px;
+    border-radius: 8px;
+    clip-path: inset(0 round 8px);
+    background: rgba(0, 0, 0, 0.25);
+    display: grid;
+    place-items: center;
+    color: var(--fw-faint);
+    overflow: hidden;
+    flex: none;
+}
+.fw-refbig img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+.fw-thumbstrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 92px;
+    overflow-y: auto;
+}
+.fw-thumbstrip button {
+    width: 48px;
+    height: 28px;
+    padding: 0;
+    border-radius: 5px;
+    clip-path: inset(0 round 5px);
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    background: #111;
+    cursor: pointer;
+}
+.fw-thumbstrip button.on {
+    border-color: var(--fw-fg);
+}
+.fw-thumbstrip button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.fw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.fw-chip {
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--fw-border-strong);
+    background: transparent;
+    color: var(--fw-muted);
+    transition: background 150ms ease, color 150ms ease;
+}
+.fw-chip.on {
+    background: var(--fw-primary-bg);
+    border-color: var(--fw-primary-bg);
+    color: var(--fw-primary-fg);
+}
+.fw-none {
+    color: var(--fw-muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 40px 16px;
+    line-height: 1.8;
+}
+
+/* ---------- 下：多轨时间线 ---------- */
+.fw-timeline {
+    border-top: 1px solid var(--fw-border);
+    background: var(--fw-panel);
+    padding: 8px 16px 8px;
+    flex: none;
+}
+.fw-ruler {
+    position: relative;
+    height: 20px;
+    margin-left: 60px;
+    border-bottom: 1px solid var(--fw-border);
+    cursor: pointer;
+    user-select: none;
+}
+.fw-tick {
+    position: absolute;
+    top: 4px;
+    bottom: 0;
+    width: 1px;
+    background: var(--fw-border-strong);
+}
+.fw-tick-label {
+    position: absolute;
+    top: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    color: var(--fw-faint);
+    transform: translateX(3px);
+}
+.fw-tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 5px;
+}
+.fw-track {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+.fw-track-head {
+    width: 52px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--fw-muted);
+}
+.fw-track-lane {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    border-radius: 7px;
+    background: var(--fw-panel2);
+    min-height: 28px;
+}
+.fw-track.video .fw-track-lane {
+    min-height: 48px;
+}
+.fw-lane-abs {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+.fw-lane-abs.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fw-faint);
+    font-size: 10.5px;
+}
+.fw-clip {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 6px;
+    border: 1.5px solid var(--fw-border-strong);
+    background: var(--fw-bg);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 6px 2px 3px;
+    overflow: hidden;
+    cursor: grab;
+    transition: border-color 150ms ease;
+}
+.fw-clip.active {
+    border-color: var(--fw-fg);
+}
+.fw-clip-thumb {
+    width: 36px;
+    height: 100%;
+    border-radius: 4px;
+    clip-path: inset(0 round 4px);
+    background: #141418;
+    display: grid;
+    place-items: center;
+    color: var(--fw-faint);
+    overflow: hidden;
+    flex: none;
+}
+.fw-clip-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.fw-clip-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    color: var(--fw-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fw-clip-arrows {
+    margin-left: auto;
+    display: none;
+    align-items: center;
+    gap: 2px;
+    margin-right: 6px;
+}
+.fw-clip:hover .fw-clip-arrows {
+    display: flex;
+}
+.fw-clip-arrow {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: none;
+    background: var(--fw-elev);
+    color: var(--fw-fg);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+.fw-clip-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+.fw-clip-resize {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 7px;
+    cursor: ew-resize;
+}
+.fw-clip-resize::after {
+    content: "";
+    position: absolute;
+    top: 26%;
+    bottom: 26%;
+    right: 2px;
+    width: 2px;
+    background: var(--fw-border-strong);
+    border-radius: 99px;
+}
+.fw-clip:hover .fw-clip-resize::after {
+    background: var(--fw-fg);
+}
+.fw-subclip {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 10px;
+    padding: 0 5px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.fw-subclip.has {
+    background: var(--fw-elev);
+    color: var(--fw-fg);
+}
+.fw-subclip.empty {
+    border: 1px dashed var(--fw-border);
+    color: var(--fw-faint);
+}
+.fw-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--fw-red);
+    z-index: 5;
+    pointer-events: none;
+}
+.fw-playhead::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -4px;
+    width: 10px;
+    height: 6px;
+    background: var(--fw-red);
+    border-radius: 2px;
+}
+
+/* ---------- footer ---------- */
+.fw-foot {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    border-top: 1px solid var(--fw-border);
+    background: var(--fw-panel);
+    flex: none;
+}
+.fw-est {
+    font-size: 12px;
+    color: var(--fw-muted);
+    font-variant-numeric: tabular-nums;
+}
+.fw-est b {
+    color: var(--fw-fg);
+    font-weight: 600;
+}
+.fw-spacer {
+    flex: 1;
+}
+.fw-export-status {
+    font-size: 11.5px;
+    color: var(--fw-muted);
+    white-space: nowrap;
+}
+.fw-export-status.bad {
+    color: #ef4444;
+}
+.fw-export-status.ok {
+    color: #10b981;
+}
+
+/* 剧本拆镜内嵌区 */
+.fw-sb-panel {
+    margin: 8px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--r-lg);
+    background: var(--fw-panel2);
+}
+
+/* 提示气泡 */
+.fw-toast {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1250;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.fw-toast.ok {
+    background: rgba(16, 185, 129, 0.9);
+    color: #fff;
+}
+.fw-toast.bad {
+    background: rgba(239, 68, 68, 0.92);
+    color: #fff;
+}
+.fw-authbar {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1251;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--fw-panel);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #ef4444;
+    font-size: 12.5px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}

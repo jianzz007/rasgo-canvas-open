@@ -1,0 +1,11 @@
+# 行尾强制：sh 必须 LF（Mac/Linux bash 对 CRLF 报 bad interpreter）；bat/cmd 必须 CRLF
+# （cmd 下 LF 行尾会让 if (...) 多行块解析出错，见 AGENTS.md）
+# 注意：本机 core.autocrlf=true，只声明 text 而不声明 eol 时仓库里会存成 LF，
+# 检出时才转 CRLF —— 仓库内存储行尾与工作区不一致，排查时容易看错，故显式钉死 crlf。
+# *.md 于 2026-11-23 补钉：状态文档被不同编辑器混写 CRLF/LF，HEAD blob 里出现过
+# CR 数大于 LF 数的脏行尾，一次阶段记录提交虚胖到上万行；加规则后 git add --renormalize 洗一次。
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.md text eol=crlf

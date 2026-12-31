@@ -1,0 +1,1360 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@source "../../../node_modules/streamdown/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-border: var(--border);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-input: var(--input);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --radius: 0.625rem;
+    --border: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --background: #f7f7f7;
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --input: oklch(0.922 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: #101114;
+    --foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --ring: oklch(0.556 0 0);
+    --card: #18191e;
+    --card-foreground: #eceef2;
+    --popover: #18191e;
+    --popover-foreground: #eceef2;
+    --primary: #f3f4f6;
+    --primary-foreground: #15161a;
+    --secondary: #22242c;
+    --secondary-foreground: #eceef2;
+    --muted: #22242c;
+    --muted-foreground: #9ba0ad;
+    --accent: #22242c;
+    --accent-foreground: #eceef2;
+    --destructive: oklch(0.704 0.191 22.216);
+    --input: oklch(1 0 0 / 15%);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: #15161a;
+    --sidebar-foreground: #eceef2;
+    --sidebar-primary: #f3f4f6;
+    --sidebar-primary-foreground: #15161a;
+    --sidebar-accent: #22242c;
+    --sidebar-accent-foreground: #eceef2;
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html,
+    body {
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    textarea {
+        resize: none;
+    }
+    textarea::-webkit-resizer {
+        display: none;
+    }
+    html {
+        @apply font-sans;
+    }
+}
+
+@layer utilities {
+    .ai-title-aurora {
+        background: linear-gradient(90deg, #111827 0%, #111827 36%, #6b7280 54%, #111827 72%, #111827 100%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: ai-title-aurora 7s ease-in-out infinite;
+    }
+
+    .dark .ai-title-aurora {
+        background: linear-gradient(90deg, #fafafa 0%, #fafafa 36%, #a3a3a3 54%, #fafafa 72%, #fafafa 100%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+
+    @keyframes ai-title-aurora {
+        0%,
+        100% {
+            background-position: 0% 50%;
+            filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+        }
+        50% {
+            background-position: 100% 50%;
+            filter: drop-shadow(0 12px 28px rgba(23, 23, 23, 0.08));
+        }
+    }
+
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .prompt-filter-tag.ant-tag-checkable {
+        margin: 0;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        padding: 5px 10px;
+        color: #525252;
+        font-size: 14px;
+        line-height: 1;
+        transition:
+            background 0.15s ease,
+            border-color 0.15s ease,
+            box-shadow 0.15s ease,
+            color 0.15s ease;
+    }
+
+    .prompt-filter-tag.ant-tag-checkable:hover {
+        background: rgba(23, 23, 23, 0.06);
+        color: #171717;
+    }
+
+    .prompt-filter-tag.ant-tag-checkable.is-active,
+    .prompt-filter-tag.ant-tag-checkable-checked {
+        background: #111111;
+        border-color: #111111;
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    .dark .prompt-filter-tag.ant-tag-checkable {
+        color: #e5e5e5;
+    }
+
+    .dark .prompt-filter-tag.ant-tag-checkable:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+    }
+
+    .dark .prompt-filter-tag.ant-tag-checkable.is-active,
+    .dark .prompt-filter-tag.ant-tag-checkable-checked {
+        background: rgba(250, 250, 250, 0.96);
+        border-color: rgba(255, 255, 255, 0.88);
+        box-shadow:
+            0 0 0 1px rgba(255, 255, 255, 0.18),
+            0 6px 18px rgba(0, 0, 0, 0.22);
+        color: #0a0a0a !important;
+        font-weight: 700;
+    }
+
+    .thin-scrollbar {
+        scrollbar-color: rgba(115, 115, 115, 0.45) transparent;
+        scrollbar-width: thin;
+    }
+
+    .thin-scrollbar::-webkit-scrollbar {
+        height: 4px;
+        width: 4px;
+    }
+
+    .thin-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(115, 115, 115, 0.45);
+        border-radius: 999px;
+    }
+
+    .hover-scrollbar {
+        scrollbar-color: transparent transparent;
+        scrollbar-width: thin;
+    }
+
+    .hover-scrollbar:hover {
+        scrollbar-color: rgba(115, 115, 115, 0.5) transparent;
+    }
+
+    .hover-scrollbar::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+    }
+
+    .hover-scrollbar::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: 999px;
+    }
+
+    .hover-scrollbar:hover::-webkit-scrollbar-track {
+        background: rgba(115, 115, 115, 0.12);
+        border-radius: 999px;
+    }
+
+    .hover-scrollbar:hover::-webkit-scrollbar-thumb {
+        background: rgba(115, 115, 115, 0.5);
+    }
+
+    .hover-scrollbar-hint {
+        position: relative;
+    }
+
+    .hover-scrollbar-hint::after {
+        background: rgba(115, 115, 115, 0.42);
+        border-radius: 999px;
+        bottom: 4px;
+        content: "";
+        height: 3px;
+        left: 12px;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+        right: 12px;
+        transition: opacity 0.18s ease;
+    }
+
+    .hover-scrollbar-hint:hover::after {
+        opacity: 1;
+    }
+
+    .canvas-control-select.ant-select .ant-select-selector,
+    .canvas-control-number.ant-input-number {
+        border-color: rgba(115, 115, 115, 0.32) !important;
+        box-shadow: none !important;
+    }
+
+    .canvas-compact-control.canvas-control-select.ant-select {
+        height: 100%;
+    }
+
+    .canvas-compact-control.canvas-control-select.ant-select .ant-select-selector,
+    .canvas-compact-control.canvas-control-number.ant-input-number {
+        height: 100% !important;
+    }
+
+    .canvas-compact-control.canvas-control-select.ant-select .ant-select-selection-item,
+    .canvas-compact-control.canvas-control-select.ant-select .ant-select-selection-placeholder {
+        align-items: center;
+        display: flex;
+    }
+
+    .canvas-compact-control.canvas-control-select.ant-select .ant-select-selection-item,
+    .canvas-compact-control.canvas-control-select.ant-select .ant-select-selection-placeholder,
+    .canvas-compact-control.canvas-control-select.ant-select .ant-select-selection-search-input,
+    .canvas-compact-control.canvas-control-number.ant-input-number .ant-input-number-input {
+        height: 100% !important;
+        line-height: 1 !important;
+    }
+
+    .canvas-composer-icon.ant-btn {
+        flex: 0 0 32px;
+        width: 32px;
+    }
+
+    .canvas-composer-tools {
+        container-type: inline-size;
+    }
+
+    .canvas-composer-mode-button {
+        width: 32px;
+    }
+
+    .canvas-composer-tools .canvas-composer-mode-button span,
+    .canvas-composer-tools .canvas-model-picker-text,
+    .canvas-composer-tools .canvas-select-chevron,
+    .canvas-composer-tools .canvas-composer-icon.ant-btn > span:not(.ant-btn-icon) {
+        display: none;
+    }
+
+    .canvas-composer-tools .canvas-composer-model-picker {
+        width: 32px;
+        min-width: 32px;
+        justify-content: center;
+        gap: 0;
+        padding-inline: 0;
+    }
+
+    @container (min-width: 440px) {
+        .canvas-composer-mode-button {
+            padding-inline: 8px;
+            width: auto;
+        }
+
+        .canvas-composer-tools .canvas-composer-mode-button span {
+            display: inline;
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        .canvas-composer-icon.ant-btn {
+            flex: 0 1 auto;
+            max-width: 170px;
+            width: auto !important;
+        }
+
+        .canvas-composer-tools .canvas-composer-icon.ant-btn > span:not(.ant-btn-icon) {
+            display: inline-flex;
+            min-width: 0;
+        }
+
+        .canvas-composer-tools .canvas-composer-model-picker {
+            width: auto;
+            min-width: 9rem;
+            justify-content: flex-start;
+            gap: 0.5rem;
+            padding-inline: 0.75rem;
+        }
+
+        .canvas-composer-tools .canvas-model-picker-text,
+        .canvas-composer-tools .canvas-select-chevron {
+            display: inline;
+        }
+    }
+
+    .canvas-control-select.ant-select-focused .ant-select-selector,
+    .canvas-control-number.ant-input-number-focused {
+        border-color: #a3a3a3 !important;
+    }
+
+    .dark .canvas-control-select.ant-select .ant-select-selector,
+    .dark .canvas-control-number.ant-input-number {
+        border-color: rgba(212, 212, 212, 0.2) !important;
+    }
+
+    .dark .canvas-control-select.ant-select-focused .ant-select-selector,
+    .dark .canvas-control-number.ant-input-number-focused {
+        border-color: #737373 !important;
+    }
+
+    .canvas-image-settings-popover .ant-popover-inner {
+        border-radius: 18px;
+        box-shadow: 0 18px 54px rgba(23, 23, 23, 0.16);
+        padding: 18px;
+    }
+
+    .canvas-image-settings-popover .ant-popover-inner-content {
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+    }
+
+    .ant-segmented .ant-segmented-item-selected,
+    .ant-segmented .ant-segmented-thumb {
+        box-shadow: none !important;
+    }
+
+    .canvas-image-settings-popover .ant-segmented {
+        border-radius: 999px;
+        padding: 3px;
+    }
+
+    .canvas-image-settings-popover .ant-segmented-item {
+        border-radius: 999px;
+    }
+
+    .dark .canvas-image-settings-popover .ant-popover-inner {
+        box-shadow: 0 18px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .canvas-node-info-modal .ant-modal-header {
+        padding-right: 0;
+    }
+
+    .canvas-node-info-modal .ant-modal-title {
+        line-height: 1;
+    }
+
+    .canvas-node-info-modal .ant-modal-close {
+        top: 21px;
+    }
+
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+.agent-streamdown {
+    overflow-wrap: anywhere;
+}
+
+/* markdown 排版（2026-10-25 IM 区对标补齐）：对话 14px 字号下浏览器默认间距（p 1em、列表全宽）
+   显得松散；这里统一收紧，配合 first/last-child 清零实现「消息内紧凑、消息间靠 space-y」。 */
+.agent-streamdown p {
+    margin-block: 0.3rem;
+    line-height: inherit;
+}
+
+.agent-streamdown ul,
+.agent-streamdown ol {
+    margin-block: 0.3rem;
+    padding-left: 1.25rem;
+}
+
+.agent-streamdown li {
+    margin-block: 0.15rem;
+}
+
+.agent-streamdown li::marker {
+    color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* IM 场景标题不放大（h1 出现在回答里是结构不是海报），只给层级感。 */
+.agent-streamdown h1,
+.agent-streamdown h2,
+.agent-streamdown h3,
+.agent-streamdown h4,
+.agent-streamdown h5,
+.agent-streamdown h6 {
+    font-size: 1.05em;
+    font-weight: 600;
+    margin-block: 0.6rem 0.2rem;
+}
+
+.agent-streamdown blockquote {
+    margin-block: 0.35rem;
+    border-left: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding-left: 0.65rem;
+    color: color-mix(in srgb, currentColor 78%, transparent);
+}
+
+.agent-streamdown hr {
+    margin-block: 0.6rem;
+    border-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.agent-streamdown table {
+    width: 100%;
+    margin-block: 0.35rem;
+    border-collapse: collapse;
+    font-size: 0.92em;
+}
+
+.agent-streamdown th,
+.agent-streamdown td {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    padding: 0.3rem 0.5rem;
+    text-align: left;
+}
+
+.agent-streamdown th {
+    font-weight: 600;
+    color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+/* 流式光标：正文流式时最后一个块元素末尾闪烁竖条（agent-streaming 由渲染层按 streamId/节拍余量挂）。 */
+.agent-streaming > .agent-streamdown > :last-child::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    opacity: 0.65;
+    animation: agent-caret 1s steps(2, start) infinite;
+}
+
+/* 动效降级（系统「减少动态效果」）：光标停闪、新字动画改瞬时（duration 覆盖 streamdown 的 --sd-duration）。 */
+@media (prefers-reduced-motion: reduce) {
+    .agent-streaming > .agent-streamdown > :last-child::after {
+        animation: none;
+    }
+    [data-sd-animate] {
+        animation-duration: 0ms;
+        animation-delay: 0ms;
+    }
+}
+
+@keyframes agent-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
+.agent-streamdown > :first-child {
+    margin-top: 0;
+}
+
+.agent-streamdown > :last-child {
+    margin-bottom: 0;
+}
+
+.agent-streamdown [data-streamdown="code-block"] {
+    position: relative;
+    display: block;
+    contain: none;
+    contain-intrinsic-size: none !important;
+    width: 100%;
+    margin-block: 0.35rem;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.4rem;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.agent-streamdown [data-streamdown="code-block-header"] {
+    display: none;
+}
+
+.agent-streamdown [data-streamdown="code-block"] > div:has(> [data-streamdown="code-block-actions"]) {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    z-index: 1;
+    height: auto;
+    margin: 0;
+}
+
+.agent-streamdown [data-streamdown="code-block-body"] {
+    min-height: 0;
+    padding: 0.4rem 2rem 0.4rem 0.6rem;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    font-size: 0.75rem;
+    line-height: 1.15rem;
+}
+
+.agent-streamdown [data-streamdown="code-block-body"] code > span {
+    display: block;
+}
+
+.agent-streamdown [data-streamdown="code-block-actions"] {
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3rem;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.agent-streamdown [data-streamdown="code-block"]:hover [data-streamdown="code-block-actions"],
+.agent-streamdown [data-streamdown="code-block-actions"]:focus-within {
+    opacity: 0.58;
+}
+
+.agent-streamdown [data-streamdown="code-block-actions"] button {
+    padding: 0.25rem;
+    border-radius: 0.3rem;
+}
+
+.agent-streamdown [data-streamdown="code-block-actions"] button:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.agent-streamdown [data-streamdown="inline-code"] {
+    padding: 0.12rem 0.35rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    font-size: 0.88em;
+}
+
+.agent-streamdown [data-streamdown="link"] {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.2em;
+}
+
+[data-streamdown="link-safety-modal"] {
+    padding: 1rem;
+    background: rgb(23 23 23 / 24%);
+    backdrop-filter: blur(8px);
+}
+
+[data-streamdown="link-safety-modal"] > div {
+    max-width: 24rem;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-color: color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgb(23 23 23 / 18%);
+}
+
+[data-streamdown="link-safety-modal"] > div > button {
+    top: 0.9rem;
+    right: 0.9rem;
+}
+
+[data-streamdown="link-safety-modal"] > div > div:first-of-type {
+    gap: 0.25rem;
+    padding-right: 2rem;
+}
+
+[data-streamdown="link-safety-modal"] > div > div:first-of-type > div {
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+[data-streamdown="link-safety-modal"] > div > div:nth-of-type(2) {
+    max-height: 7rem;
+    padding: 0.75rem;
+    border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    font-size: 0.7rem;
+    line-height: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+[data-streamdown="link-safety-modal"] > div > div:last-child {
+    justify-content: flex-end;
+}
+
+[data-streamdown="link-safety-modal"] > div > div:last-child button {
+    flex: none;
+    min-width: 7rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.6rem;
+    font-size: 0.75rem;
+}
+
+/* ── 全局滚动条：细、灰、无箭头按钮，默认隐藏、悬停容器时才显示 ──
+   已有局部类（hide-scrollbar / thin-scrollbar / hover-scrollbar）特异性更高，不受影响。 */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+*:hover {
+    scrollbar-color: rgba(115, 115, 115, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+    background: rgba(115, 115, 115, 0.35);
+}
+
+*:hover::-webkit-scrollbar-thumb:hover {
+    background: rgba(115, 115, 115, 0.55);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* ── Agent 流式思考区块（X Think）────────────────────────────────────
+   思考中：4～5 行流式视窗，内容持续增长时自动滚到底 —— 始终露出**最新几行**，
+   并用无接缝 mask 渐隐（顶部柔和淡出、底部保持清晰）兼容浅色与深色冷石墨背景。
+   思考结束或正文首字到达后由组件自动折叠回一行标题。 */
+.agent-think-stream .agent-think-clamp {
+    position: relative;
+    max-height: 7.2em;
+    overflow: hidden;
+}
+
+/* 滚动容器：内容溢出时自动跟随到底部；滚动条隐藏。 */
+.agent-think-stream .agent-think-scroller {
+    position: relative;
+    max-height: 7.2em;
+    line-height: 1.55;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* 旧版 Edge/IE */
+    overscroll-behavior: contain;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 94%, transparent 100%);
+}
+.agent-think-stream .agent-think-scroller::-webkit-scrollbar {
+    display: none;                  /* Chromium / Safari */
+}
+
+/* 思考结束后手动点开查看：舒适限高内部滚动，避免数千字思考全文把聊天栏冲爆。 */
+.agent-think-stream .agent-think-expanded {
+    max-height: 220px;
+    line-height: 1.55;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+    overscroll-behavior: contain;
+}
+
+/* 行内光标：贴在最后一个字符之后闪烁，表示模型正在此处逐字输出。 */
+.agent-think-stream .agent-think-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    opacity: 0.75;
+    animation: agent-think-caret-blink 1s steps(2, start) infinite;
+}
+@keyframes agent-think-caret-blink {
+    0%, 100% { opacity: 0.75; }
+    50%      { opacity: 0; }
+}
+
+/* 思考中标签流光：一道高光带从左向右扫过文字（对标 rare-ui AiStatus 的 Shimmer）。
+   ink/shine 必须用显式变量而非 currentColor——background-clip:text 下 color:transparent，
+   currentColor 会跟着变透明。 */
+.agent-think-shimmer {
+    --think-ink: rgba(0, 0, 0, 0.62);
+    --think-shine: #171717;
+    background-image: linear-gradient(90deg, var(--think-ink) 40%, var(--think-shine) 50%, var(--think-ink) 60%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: agent-think-shimmer 1.6s linear infinite;
+}
+.dark .agent-think-shimmer {
+    --think-ink: rgba(255, 255, 255, 0.6);
+    --think-shine: #fafafa;
+}
+@keyframes agent-think-shimmer {
+    from { background-position: 100% 0; }
+    to   { background-position: 0% 0; }
+}
+
+/* 思考中状态图标：四角星自转 + 右上角小星闪烁（替换 antd Think 默认转圈，
+   经 Think 的 loading 属性传入节点）。四角星四重对称，转 90° 回到同形，循环无缝。 */
+.agent-think-spark {
+    position: relative;
+    display: inline-flex;
+    width: 1em;
+    height: 1em;
+}
+.agent-think-spark-main {
+    width: 100%;
+    height: 100%;
+    animation: agent-think-spark-spin 2.4s ease-in-out infinite;
+}
+.agent-think-spark-twinkle {
+    position: absolute;
+    top: -0.12em;
+    right: -0.12em;
+    width: 0.5em;
+    height: 0.5em;
+    animation: agent-think-spark-twinkle 1.2s ease-in-out infinite;
+}
+@keyframes agent-think-spark-spin {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(45deg) scale(0.8); }
+    100% { transform: rotate(90deg) scale(1); }
+}
+@keyframes agent-think-spark-twinkle {
+    0%, 100% { transform: scale(0.4); opacity: 0.3; }
+    50%      { transform: scale(1); opacity: 1; }
+}
+
+/* 动效降级（系统「减少动态效果」）：流光退成静态灰字、星形图标停止自转/闪烁。 */
+@media (prefers-reduced-motion: reduce) {
+    .agent-think-shimmer {
+        animation: none;
+        background-image: none;
+        color: inherit;
+        -webkit-text-fill-color: currentColor;
+    }
+    .agent-think-spark-main,
+    .agent-think-spark-twinkle {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------------
+   图片预览层（antd Image preview）：关闭 / 左右切换按钮适配深色。
+
+   antd 的 singleBtn（.ant-image-preview-close / -switch）直接使用
+   colorTextLightSolid，而本项目在深色模式下把该 token 反转成了深色
+   （主色翻转为浅色 #fafafa 所致），导致深色下圆形按钮里的图标是
+   黑图标压黑蒙版 → 几乎不可见。
+   该按钮没有对应的组件 token 可覆盖，只能在此显式钉死为白色。
+   预览层设计上永远是「深蒙版 + 白图标」，与主题无关。
+
+   注意：必须用 `html .ant-image-preview .ant-image-preview-close`
+   这类两段类名选择器 —— antd 生成的是
+   `:where(.css-xxx).ant-image-preview .ant-image-preview-close`
+   （:where 不计权重，但剩两个类名），单类名 .ant-image-preview-close
+   权重不够，会被压掉。
+   --------------------------------------------------------------- */
+html .ant-image-preview .ant-image-preview-mask {
+    z-index: 0;
+}
+
+html .ant-image-preview .ant-image-preview-body {
+    z-index: 1;
+}
+
+html .ant-image-preview .ant-image-preview-close,
+html .ant-image-preview .ant-image-preview-switch,
+html .ant-image-preview .ant-image-preview-footer {
+    z-index: 2;
+}
+
+html .ant-image-preview .ant-image-preview-close,
+html .ant-image-preview .ant-image-preview-switch,
+html .ant-image-preview .ant-image-preview-close:hover,
+html .ant-image-preview .ant-image-preview-switch:hover {
+    color: #fff;
+}
+
+/* ---------------------------------------------------------------
+   生成中节点的整卡铺底动效（「效果 A」）。
+
+   观感：一张常驻的灰白点阵在缓慢呼吸，另有一道更亮的斜向扫光扫过。
+   两层都是 `radial-gradient` 平铺的点阵，**不是几百个点 div** ——
+   一张卡两个元素，比之前那套 `filter: blur()` + `mix-blend-mode` 的
+   流动背景便宜一个量级（见 `生成节点流动背景方案-2026-09-20.md` 第 7 节）。
+
+   ⚠️ 关键：**亮色点阵和「斜向扫过」是同一个元素**（`.canvas-loading-wave`）。
+   它本身是亮色点阵，只靠 `mask-image` 的斜向渐变把它裁成一条亮带。
+   删掉这一层等于同时删掉「扫光」和「亮色纹理」两种视觉 —— 这一点踩过坑，
+   记在方案文档 §8.1。
+
+   参数（用户 2026-09-20 交回，改动只动这里）：
+     点距 16px / 底纹透明度 0.60 / 呼吸幅度 ±62% / 扫光透明度 0.55
+     扫光点径 1.6px / 扫光带宽 ×1.00 / 周期 6.5s
+   两个颜色来自主题（`canvas.dot` 与 `node.loadingWave`），由组件内联注入
+   `--loading-dot` / `--loading-wave`，所以这里不写死颜色。
+   --------------------------------------------------------------- */
+.canvas-loading-backdrop {
+    --loading-gap: 16px;
+    --loading-wave-alpha: 0.55;
+    --loading-wave-radius: 1.6px;
+    --loading-period: 6.5s;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* 铺满整卡的两层点阵。inset 负值让斜向遮罩的两端落在卡外，扫过时不会从卡边「冒出来」。 */
+.canvas-loading-backdrop::before,
+.canvas-loading-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: -9%;
+    background-image: radial-gradient(circle, var(--loading-c) var(--loading-r), transparent calc(var(--loading-r) + 0.1px));
+    background-size: var(--loading-gap) var(--loading-gap);
+}
+
+/* 底纹：常驻灰白点，缓慢呼吸。呼吸的上下限就是「底纹透明度 ± 呼吸幅度」。 */
+.canvas-loading-backdrop::before {
+    --loading-c: var(--loading-dot);
+    --loading-r: 1.5px;
+    animation: canvas-loading-breathe var(--loading-period) ease-in-out infinite;
+}
+
+/* 扫光：亮色点阵 + 斜向遮罩扫过。遮罩两端都在可视区外，所以循环是无缝的。 */
+.canvas-loading-backdrop::after {
+    --loading-c: var(--loading-wave);
+    --loading-r: var(--loading-wave-radius);
+    opacity: var(--loading-wave-alpha);
+    -webkit-mask-image: linear-gradient(118deg, transparent 34%, #000 47%, #000 53%, transparent 66%);
+    mask-image: linear-gradient(118deg, transparent 34%, #000 47%, #000 53%, transparent 66%);
+    -webkit-mask-size: 250% 250%;
+    mask-size: 250% 250%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation: canvas-loading-wave var(--loading-period) linear infinite;
+}
+
+@keyframes canvas-loading-breathe {
+    0%,
+    100% {
+        opacity: 0.228;
+    }
+
+    50% {
+        opacity: 0.972;
+    }
+}
+
+@keyframes canvas-loading-wave {
+    0% {
+        -webkit-mask-position: 135% -25%;
+        mask-position: 135% -25%;
+    }
+
+    100% {
+        -webkit-mask-position: -35% 125%;
+        mask-position: -35% 125%;
+    }
+}
+
+/* 链路文案 + 百分比合成一枚右下角胶囊：「生成中 80%」。
+   用户 2026-09-20 在六个方案里挑了「磨砂」：半透明底 + 描边 + 背景模糊。
+   模糊把底下的点阵糊成一层柔和的雾，数字在呼吸与扫光经过时始终清晰。
+   `backdrop-filter` 与 `opacity` / `mask-position` 一样是合成器属性，不进主线程 ——
+   16 张卡同时跑的实测结论（方案文档 §10.7）对它同样成立。
+   颜色两个 token 由组件内联注入，理由同上面：主题是 JS 对象不是 CSS 变量。 */
+.canvas-loading-pill {
+    position: absolute;
+    right: 10px;
+    bottom: 9px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 4px 9px 5px;
+    border: 1px solid var(--loading-pill-line);
+    border-radius: 999px;
+    background: var(--loading-pill-fill);
+    -webkit-backdrop-filter: blur(9px) saturate(1.15);
+    backdrop-filter: blur(9px) saturate(1.15);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--loading-label);
+    pointer-events: none;
+}
+
+/* 百分比：`tabular-nums` 让它逐秒跳动时数字不左右抖。 */
+.canvas-loading-pill-percent {
+    font-size: 12.5px;
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+}
+
+/* Agent 节点操作脉冲高亮（纯中性灰体系，零 React 重渲染，1.6s 自动淡出）。 */
+@keyframes rasgo-agent-pulse-read {
+    0% {
+        box-shadow: 0 0 0 0 rgba(161, 161, 170, 0.55);
+    }
+    45% {
+        box-shadow: 0 0 0 6px rgba(161, 161, 170, 0.22);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(161, 161, 170, 0);
+    }
+}
+
+@keyframes rasgo-agent-pulse-write {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65);
+    }
+    45% {
+        box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.24);
+    }
+    100% {
+        box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+    }
+}
+
+.rasgo-agent-pulse-read {
+    animation: rasgo-agent-pulse-read 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.rasgo-agent-pulse-write {
+    animation: rasgo-agent-pulse-write 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+html:not(.dark) .rasgo-agent-pulse-write {
+    animation-name: rasgo-agent-pulse-read;
+}
+
+/* 文案与百分比之间的竖线。取 `currentColor`，跟着主题走，不必再加 token。 */
+.canvas-loading-pill-sep {
+    align-self: center;
+    width: 1px;
+    height: 9px;
+    background: currentColor;
+    opacity: 0.28;
+}
+
+/*
+ * 降级：关掉动画时把两层提到静态可读的亮度，停住后仍看得见纹理。
+ * 这是全项目第一处 `prefers-reduced-motion` 处理 —— 之前一处都没有。
+ */
+@media (prefers-reduced-motion: reduce) {
+    .canvas-loading-backdrop::before,
+    .canvas-loading-backdrop::after {
+        animation: none;
+    }
+
+    .canvas-loading-backdrop::before {
+        opacity: 0.6;
+    }
+
+    .canvas-loading-backdrop::after {
+        opacity: 0.35;
+    }
+}
+
+
+/* ── 画布窄屏（<768px）适配（2026-12-06 审查员 644 视口实测问题）─────────────
+   ① 底部工具栏：原来按侧栏宽度偏移（left = sidePanelWidth + 8），窄屏下侧栏本就该收起，
+      继续偏移会把整条 dock 推到视口外（「新建」按钮实测 x=792 > 视口 628，点不到）。
+      窄屏一律贴左 8px，条内靠 overflow-x-auto 横向滚动保证所有按钮可达。 */
+/* 画布缩放/平移进行中：禁用节点阴影过渡与内部命中检测，消除 60fps 帧内样式重算开销 */
+[data-canvas-interacting="true"] .node-element {
+    transition: none !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 767px) {
+    .canvas-dock-root {
+        --dock-left: 8px !important;
+        right: 8px !important;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* 移动端统一兜底所有固定宽 Ant Design Modal / Drawer 不溢出视口，并收紧内边距 */
+    .ant-modal {
+        max-width: calc(100vw - 16px) !important;
+        margin: 8px auto !important;
+    }
+
+    .ant-modal .ant-modal-content {
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 14px 14px !important;
+    }
+
+    .ant-modal .ant-modal-header {
+        margin-bottom: 10px !important;
+    }
+
+    .ant-drawer .ant-drawer-content-wrapper {
+        max-width: 100vw !important;
+    }
+
+    .ant-drawer .ant-drawer-header {
+        padding: 12px 14px !important;
+    }
+
+    .ant-drawer .ant-drawer-body {
+        padding: 12px 14px !important;
+    }
+}
+
+/* 触屏设备：主输入框字号 >= 16px 防止 iOS Safari 聚焦强行缩放页面 */
+@media (hover: none) and (pointer: coarse) {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="url"],
+    textarea {
+        font-size: max(16px, 1em);
+    }
+}
+
+/* ── 全局无箭头纯平 Tooltip（2026-12-08 精细化打磨） ── */
+.ant-tooltip .ant-tooltip-arrow {
+    display: none !important;
+}
+
+.ant-tooltip .ant-tooltip-inner {
+    min-height: 28px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20);
+}
+
+/* ── 画布缩放细竖条滑块（4×16px 胶囊手柄 + 扩大点击热区） ── */
+.canvas-zoom-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.canvas-zoom-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(23, 23, 23, 0.14);
+}
+
+.dark .canvas-zoom-range::-webkit-slider-runnable-track {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.canvas-zoom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4px;
+    height: 16px;
+    margin-top: -6.5px;
+    border-radius: 9999px;
+    background: #171717;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+    transition: transform 140ms ease;
+}
+
+.dark .canvas-zoom-range::-webkit-slider-thumb {
+    background: #f5f5f5;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+}
+
+.canvas-zoom-range:hover::-webkit-slider-thumb {
+    transform: scaleY(1.12);
+}
+
+.canvas-zoom-range::-moz-range-track {
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(23, 23, 23, 0.14);
+}
+
+.dark .canvas-zoom-range::-moz-range-track {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.canvas-zoom-range::-moz-range-thumb {
+    width: 4px;
+    height: 16px;
+    border: none;
+    border-radius: 9999px;
+    background: #171717;
+}
+
+.dark .canvas-zoom-range::-moz-range-thumb {
+    background: #f5f5f5;
+}
+
+/* ── 空画布叠卡展扇（方案 3，高不透明磨砂实底） ── */
+.canvas-empty-deck {
+    position: relative;
+    width: 548px;
+    max-width: calc(100vw - 40px);
+    height: 236px;
+}
+
+.canvas-empty-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 158px;
+    height: 210px;
+    margin-left: -79px;
+    margin-top: -105px;
+    border-radius: 22px;
+    padding: 0;
+    cursor: pointer;
+    isolation: isolate;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        border-color 0.24s ease,
+        opacity 0.24s ease;
+    will-change: transform, opacity;
+}
+
+.canvas-empty-card-dark {
+    background: linear-gradient(165deg, rgba(32, 34, 41, 0.96) 0%, rgba(20, 21, 26, 0.97) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 26px 52px -14px rgba(0, 0, 0, 0.82);
+}
+
+.canvas-empty-card-light {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 246, 248, 0.97) 100%);
+    border: 1px solid rgba(23, 23, 23, 0.085);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 22px 44px -14px rgba(0, 0, 0, 0.16);
+}
+
+.canvas-empty-card-left {
+    z-index: 1;
+    transform: translate(-96px, 10px) rotate(-9deg);
+}
+
+.canvas-empty-card-center {
+    z-index: 3;
+    transform: translate(0px, -6px) rotate(0deg);
+}
+
+.canvas-empty-card-right {
+    z-index: 2;
+    transform: translate(96px, 10px) rotate(9deg);
+}
+
+/* 悬停整组：回正 0° 等距平行排开（精确 20px 间隙，零碰撞） */
+.canvas-empty-deck:hover .canvas-empty-card {
+    opacity: 0.78;
+}
+
+.canvas-empty-deck:hover .canvas-empty-card-left {
+    transform: translate(-178px, 0px) rotate(0deg);
+}
+
+.canvas-empty-deck:hover .canvas-empty-card-center {
+    transform: translate(0px, 0px) rotate(0deg);
+}
+
+.canvas-empty-deck:hover .canvas-empty-card-right {
+    transform: translate(178px, 0px) rotate(0deg);
+}
+
+.canvas-empty-deck .canvas-empty-card:hover {
+    z-index: 10;
+    opacity: 1;
+}
+
+.canvas-empty-card-dark:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 32px 62px -14px rgba(0, 0, 0, 0.88);
+}
+
+.canvas-empty-card-light:hover {
+    border-color: rgba(23, 23, 23, 0.16);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 28px 52px -14px rgba(0, 0, 0, 0.20);
+}
+
+.canvas-empty-deck .canvas-empty-card-left:hover {
+    transform: translate(-178px, -10px) rotate(0deg);
+}
+
+.canvas-empty-deck .canvas-empty-card-center:hover {
+    transform: translate(0px, -10px) rotate(0deg);
+}
+
+.canvas-empty-deck .canvas-empty-card-right:hover {
+    transform: translate(178px, -10px) rotate(0deg);
+}
+
+@media (max-width: 580px) {
+    .canvas-empty-deck {
+        width: 100%;
+        height: 190px;
+    }
+    .canvas-empty-card {
+        width: 112px;
+        height: 150px;
+        margin-left: -56px;
+        margin-top: -75px;
+        border-radius: 18px;
+    }
+    .canvas-empty-card-left {
+        transform: translate(-66px, 8px) rotate(-8deg);
+    }
+    .canvas-empty-card-right {
+        transform: translate(66px, 8px) rotate(8deg);
+    }
+    .canvas-empty-deck:hover .canvas-empty-card-left {
+        transform: translate(-124px, 0px) rotate(0deg);
+    }
+    .canvas-empty-deck:hover .canvas-empty-card-right {
+        transform: translate(124px, 0px) rotate(0deg);
+    }
+    .canvas-empty-deck .canvas-empty-card-left:hover {
+        transform: translate(-124px, -8px) rotate(0deg);
+    }
+    .canvas-empty-deck .canvas-empty-card-center:hover {
+        transform: translate(0px, -8px) rotate(0deg);
+    }
+    .canvas-empty-deck .canvas-empty-card-right:hover {
+        transform: translate(124px, -8px) rotate(0deg);
+    }
+}

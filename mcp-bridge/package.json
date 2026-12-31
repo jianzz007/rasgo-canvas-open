@@ -1,0 +1,29 @@
+{
+    "name": "canvas-mcp-bridge",
+    "version": "0.1.0",
+    "description": "MCP bridge between canvas web app and MCP-capable local agents (Trae, Claude Code, Cursor, Zcode, WorkBuddy, ...)",
+    "license": "MIT",
+    "type": "module",
+    "bin": {
+        "canvas-mcp-bridge": "dist/index.js"
+    },
+    "main": "dist/index.js",
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "start": "node dist/index.js"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.0"
+    },
+    "devDependencies": {
+        "typescript": "^5.6.0",
+        "@types/node": "^22.0.0"
+    }
+}

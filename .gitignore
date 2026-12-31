@@ -1,0 +1,14 @@
+node_modules/
+canvas-app/node_modules/
+mcp-bridge/node_modules/
+canvas-app/dist/
+mcp-bridge/dist/
+data/
+mcp-bridge/data/
+.env
+.env.local
+*.log
+*.bak*
+.DS_Store
+Thumbs.db
+tools/ffmpeg/

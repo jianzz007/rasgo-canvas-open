@@ -1,0 +1,174 @@
+/* 合成短片 v5 —— 单一淡紫 + 灰阶 + 严格令牌；85vh 限高、正文内部滚动、footer 吸底；可视化（真播放器/示意卡/大比例/大故事板）。 */
+.sf-modal {
+    --bg: #101114;
+    --surface: #18191e;
+    --surface2: #272a33;
+    --hover: #333333;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --fg: #ededed;
+    --muted: #9a9a9a;
+    --accent: rgba(120, 119, 198, 0.9);
+    --r-xs: 4px; --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px; --r-2xl: 16px;
+    --s-xs: 4px; --s-sm: 6px; --s-md: 8px; --s-lg: 10px; --s-xl: 12px; --s-2xl: 16px; --s-3xl: 20px;
+}
+.sf-modal .ant-modal-content { background: var(--bg) !important; padding: 0; border-radius: var(--r-2xl); border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0,0,0,0.45); overflow: hidden; }
+.sf-modal .ant-modal-header { display: none; }
+.sf-modal .ant-modal-body { padding: 0; }
+.sf-modal .ant-modal-close { color: var(--muted); }
+.sf-modal .ant-modal-close:hover { color: var(--fg); }
+
+.sf-dialog { color: var(--fg); font-family: Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; display: flex; flex-direction: column; max-height: 85vh; }
+
+.sf-modal .ant-segmented { background: var(--surface2); }
+.sf-modal .ant-segmented .ant-segmented-item-selected { background: #44444a; box-shadow: none; color: var(--fg); }
+.sf-modal .ant-segmented .ant-segmented-item { color: var(--muted); }
+.sf-modal .ant-input, .sf-modal .ant-input-number, .sf-modal .ant-input-number-input { background: #1f2128 !important; color: var(--fg) !important; border-color: var(--border) !important; border-radius: var(--r-md) !important; }
+.sf-modal .ant-input::placeholder { color: #6b6b6b; }
+.sf-modal .ant-select-selector { background: #1f2128 !important; color: var(--fg) !important; border-color: var(--border) !important; border-radius: var(--r-md) !important; }
+.sf-modal .ant-select-arrow { color: var(--muted); }
+.sf-modal .ant-input-number-group-addon { background: #272a33 !important; border-color: var(--border) !important; color: var(--muted) !important; }
+
+.sf-header { display: flex; align-items: center; gap: var(--s-2xl); padding: var(--s-2xl) var(--s-3xl); border-bottom: 1px solid var(--border); flex: none; }
+.sf-title { font-size: 16px; font-weight: 600; letter-spacing: 0.2px; }
+.sf-total { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+/* 正文滚动区（右侧也随其内部滚动） */
+.sf-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s-3xl); padding-bottom: 28px; display: flex; flex-direction: column; gap: var(--s-xl); }
+.sf-body { display: flex; gap: var(--s-xl); align-items: flex-start; }
+
+/* 左：预览+轨道一体化 */
+.sf-stagepanel { flex: 1.4; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-xl); display: flex; flex-direction: column; gap: var(--s-xl); }
+.sf-preview { position: relative; width: 100%; margin: 0 auto; background: #000; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); }
+.sf-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sf-overlay-title { position: absolute; left: 0; right: 0; top: 7%; text-align: center; font-weight: 700; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.85); padding: 0 12px; }
+.sf-overlay-subwrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 0 12px 16px; pointer-events: none; }
+.sf-playbtn { position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 17px; border: none; background: rgba(0,0,0,0.55); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.sf-segindex { position: absolute; right: 10px; bottom: 12px; font-size: 11px; color: rgba(255,255,255,0.85); }
+
+/* 时间轴/进度（真播放器感） */
+.sf-timebar { position: relative; height: 6px; border-radius: 3px; background: #272a33; overflow: hidden; margin-top: 2px; }
+.sf-timefill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+.sf-timesegs { position: absolute; inset: 0; display: flex; }
+.sf-timesegs > span { flex: 1; border-right: 1px solid rgba(0,0,0,0.5); }
+.sf-timesegs > span:last-child { border-right: none; }
+
+/* 故事板：更大、横向铺满可滚动 */
+.sf-story { display: flex; gap: var(--s-lg); overflow-x: auto; padding: var(--s-md); background: #101114; border: 1px solid var(--border); border-radius: var(--r-md); }
+.sf-card { position: relative; flex: 1 0 168px; min-width: 130px; height: 100px; border-radius: var(--r-md); overflow: hidden; cursor: grab; border: 1px solid var(--border); background: #000; }
+.sf-card.active { border-color: var(--border-strong); box-shadow: 0 0 0 2px var(--accent); }
+.sf-card img { width: 100%; height: 100%; object-fit: cover; }
+.sf-card .sf-idx { position: absolute; left: 6px; top: 6px; background: rgba(0,0,0,0.6); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: var(--r-sm); }
+.sf-card .sf-dur { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,0.6); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: var(--r-sm); }
+.sf-card .sf-grip { position: absolute; left: 2px; bottom: 0; color: rgba(255,255,255,0.75); padding: 8px; }
+
+/* 右栏 */
+.sf-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-2xl); }
+.sf-group { display: flex; flex-direction: column; gap: var(--s-md); }
+.sf-group-label { display: flex; align-items: center; gap: var(--s-sm); font-size: 12px; color: var(--muted); letter-spacing: 0.3px; }
+.sf-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-md); }
+.sf-opt { height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: var(--r-md); border: 1px solid var(--border); background: #1f2128; color: var(--muted); cursor: pointer; font-size: 11px; overflow: hidden; }
+.sf-opt:hover { background: var(--hover); }
+.sf-opt.active { background: #3a3a3a; border-color: var(--border-strong); color: var(--fg); }
+
+/* 转场示意（两张小图 hover 动效） */
+.sf-trans-demo { position: relative; width: 44px; height: 22px; border-radius: 3px; overflow: hidden; background: #3a3a3a; }
+.sf-trans-demo i { position: absolute; inset: 0; display: block; background: linear-gradient(135deg, #6f6f8f, #45455a); }
+.sf-trans-demo i:nth-child(2) { background: linear-gradient(135deg, #8f8fb0, #5a5a70); opacity: 0; }
+.sf-opt:hover .sf-trans-fade i:nth-child(2), .sf-opt.active .sf-trans-fade i:nth-child(2) { animation: sfTfade 1.4s ease-in-out infinite alternate; }
+.sf-opt:hover .sf-trans-slide i:nth-child(2), .sf-opt.active .sf-trans-slide i:nth-child(2) { animation: sfTslide 1.4s ease-in-out infinite alternate; }
+.sf-opt:hover .sf-trans-wipe i:nth-child(2), .sf-opt.active .sf-trans-wipe i:nth-child(2) { animation: sfTwipe 1.4s ease-in-out infinite alternate; }
+.sf-opt:hover .sf-trans-none i:nth-child(2) { opacity: 1; }
+@keyframes sfTfade { from{opacity:0.2} to{opacity:1} }
+@keyframes sfTslide { from{transform:translateX(100%)} to{transform:translateX(0)} }
+@keyframes sfTwipe { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }
+
+/* 运镜示意 */
+.sf-motion-demo { width: 44px; height: 22px; border-radius: 3px; overflow: hidden; background: #3a3a3a; }
+.sf-motion-demo i { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #6f6f8f, #45455a); transform-origin: center; }
+.sf-opt:hover .sf-motion-in i, .sf-opt.active .sf-motion-in i { animation: sfMIn 1.2s ease-in-out infinite alternate; }
+.sf-opt:hover .sf-motion-out i, .sf-opt.active .sf-motion-out i { animation: sfMOut 1.2s ease-in-out infinite alternate; }
+.sf-opt:hover .sf-motion-left i, .sf-opt.active .sf-motion-left i { animation: sfMLeft 1.2s ease-in-out infinite alternate; }
+.sf-opt:hover .sf-motion-right i, .sf-opt.active .sf-motion-right i { animation: sfMRight 1.2s ease-in-out infinite alternate; }
+@keyframes sfMIn { from{transform:scale(1)} to{transform:scale(1.25)} }
+@keyframes sfMOut { from{transform:scale(1.25)} to{transform:scale(1)} }
+@keyframes sfMLeft { from{transform:scale(1.15) translateX(12%)} to{transform:scale(1.15) translateX(-12%)} }
+@keyframes sfMRight { from{transform:scale(1.15) translateX(-12%)} to{transform:scale(1.15) translateX(12%)} }
+
+/* 比例：更大图形按钮 */
+.sf-ratio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-md); }
+.sf-ratio button { height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: var(--r-md); border: 1px solid var(--border); background: #1f2128; color: var(--muted); cursor: pointer; font-size: 12px; }
+.sf-ratio button.active { background: #3a3a3a; border-color: var(--border-strong); color: var(--fg); }
+.sf-rect { border: 2px solid currentColor; border-radius: 3px; }
+
+.sf-row { display: flex; align-items: center; gap: var(--s-md); flex-wrap: wrap; }
+.sf-field { display: flex; flex-direction: column; gap: var(--s-sm); }
+.sf-field-label { font-size: 12px; color: var(--muted); }
+.sf-swatches { display: flex; gap: var(--s-sm); }
+.sf-swatch { width: 22px; height: 22px; border-radius: 11px; border: 2px solid transparent; cursor: pointer; }
+.sf-swatch.active { border-color: var(--border-strong); box-shadow: 0 0 0 2px var(--accent); }
+.sf-divider { height: 1px; background: var(--border); margin: var(--s-md) 0; }
+
+/* footer 吸底 */
+.sf-footer { flex: none; display: flex; align-items: center; gap: var(--s-xl); padding: var(--s-2xl) var(--s-3xl); border-top: 1px solid var(--border); background: var(--bg); }
+.sf-cost { flex: 1; font-size: 12px; color: var(--muted); }
+.sf-btn-ghost { background: transparent !important; color: var(--fg) !important; border: 1px solid var(--border-strong) !important; border-radius: var(--r-md) !important; height: 36px; }
+.sf-btn-primary { background: #f7f7f7 !important; color: #141414 !important; border: none !important; border-radius: var(--r-md) !important; height: 36px; font-weight: 600; min-width: 140px; }
+.sf-btn-primary:hover { background: #ffffff !important; }
+.sf-warn { color: #f76560; }
+.sf-ai-banner { display: flex; align-items: center; gap: var(--s-xl); padding: var(--s-lg) var(--s-xl); border-radius: var(--r-md); background: rgba(120,119,198,0.12); border: 1px solid rgba(120,119,198,0.35); font-size: 13px; }
+
+/* ===== 真·动效预览卡（转场/运镜用真实缩略图做动画） ===== */
+.sf-vcard { height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: var(--r-md); border: 1px solid var(--border); background: #1f2128; color: var(--muted); cursor: pointer; font-size: 11px; overflow: hidden; padding: 0; }
+.sf-vcard:hover { background: var(--hover); }
+.sf-vcard.active { background: #3a3a3a; border-color: var(--border-strong); color: var(--fg); }
+.sf-tdemo { position: relative; width: 72px; height: 44px; border-radius: var(--r-sm); overflow: hidden; background: #111; }
+.sf-tdemo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sf-tdemo .sf-b { opacity: 0; }
+/* hover / 选中自动循环演示（不同转场不同动效） */
+.sf-vcard:hover .tf-fade .sf-b, .sf-vcard.active .tf-fade .sf-b { animation: tfFade 1.6s ease-in-out infinite alternate; }
+.sf-vcard:hover .tf-slide .sf-b, .sf-vcard.active .tf-slide .sf-b { animation: tfSlide 1.6s ease-in-out infinite alternate; }
+.sf-vcard:hover .tf-wipe .sf-b, .sf-vcard.active .tf-wipe .sf-b { animation: tfWipe 1.6s ease-in-out infinite alternate; }
+.sf-vcard:hover .tf-none .sf-b, .sf-vcard.active .tf-none .sf-b { animation: tfNone 1.2s steps(1) infinite; }
+@keyframes tfFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tfSlide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes tfWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tfNone { 0%,49% { opacity: 0; } 50%,100% { opacity: 1; } }
+
+.sf-mdemo { width: 72px; height: 44px; border-radius: var(--r-sm); overflow: hidden; background: #111; }
+.sf-mdemo img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center; }
+.sf-vcard:hover .mv-in img, .sf-vcard.active .mv-in img { animation: mvIn 1.4s ease-in-out infinite alternate; }
+.sf-vcard:hover .mv-out img, .sf-vcard.active .mv-out img { animation: mvOut 1.4s ease-in-out infinite alternate; }
+.sf-vcard:hover .mv-left img, .sf-vcard.active .mv-left img { animation: mvLeft 1.4s ease-in-out infinite alternate; }
+.sf-vcard:hover .mv-right img, .sf-vcard.active .mv-right img { animation: mvRight 1.4s ease-in-out infinite alternate; }
+@keyframes mvIn { from { transform: scale(1); } to { transform: scale(1.28); } }
+@keyframes mvOut { from { transform: scale(1.28); } to { transform: scale(1); } }
+@keyframes mvLeft { from { transform: scale(1.16) translateX(14%); } to { transform: scale(1.16) translateX(-14%); } }
+@keyframes mvRight { from { transform: scale(1.16) translateX(-14%); } to { transform: scale(1.16) translateX(14%); } }
+
+/* ===== 多轨时间线（精简剪辑式） ===== */
+.sf-timeline { display: flex; flex-direction: column; gap: 4px; background: #101114; border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-md); position: relative; user-select: none; }
+.sf-ruler { position: relative; height: 16px; border-bottom: 1px solid var(--border); }
+.sf-ruler .sf-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.12); }
+.sf-ruler .sf-ticklabel { position: absolute; top: 1px; font-size: 9px; color: var(--muted); }
+.sf-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); z-index: 3; cursor: ew-resize; }
+.sf-playhead::before { content: ""; position: absolute; top: -1px; left: -4px; width: 10px; height: 6px; background: var(--accent); border-radius: 2px; }
+.sf-track { display: flex; gap: 2px; align-items: stretch; height: 34px; position: relative; }
+.sf-track-label { width: 54px; flex: none; font-size: 11px; color: var(--muted); display: flex; align-items: center; padding-left: 2px; }
+.sf-track-body { position: relative; flex: 1; display: flex; gap: 2px; min-width: 0; }
+.sf-segblock { position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--r-sm); border: 1px solid var(--border); background: #000; cursor: grab; overflow: visible; }
+.sf-segblock.active { border-color: var(--border-strong); box-shadow: 0 0 0 2px var(--accent); }
+.sf-segblock img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; border-radius: var(--r-sm); }
+.sf-tmark { position: absolute; right: -8px; top: 50%; transform: translateY(-50%); z-index: 4; background: #272a33; border: 1px solid var(--border-strong); border-radius: 4px; font-size: 10px; line-height: 12px; padding: 0 3px; color: var(--fg); }
+.sf-resize { position: absolute; top: 0; bottom: 0; right: -4px; width: 8px; cursor: ew-resize; z-index: 5; }
+.sf-resize::after { content: ""; position: absolute; top: 20%; bottom: 20%; left: 3px; width: 2px; background: var(--border-strong); border-radius: 1px; }
+.sf-segblock .sf-tag { position: absolute; left: 3px; top: 2px; font-size: 9px; color: #fff; background: rgba(0,0,0,0.55); padding: 0 4px; border-radius: 3px; }
+.sf-subblock { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--r-sm); border: 1px solid var(--border); background: rgba(120,119,198,0.18); color: var(--fg); font-size: 10px; padding: 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: text; }
+.sf-subblock.empty { color: var(--muted); background: rgba(120,119,198,0.06); border-style: dashed; }
+.sf-subblock.active { border-color: var(--border-strong); box-shadow: 0 0 0 1px var(--accent); }
+.sf-audiobar { flex: 1; border-radius: var(--r-sm); border: 1px solid var(--border); background: rgba(90,90,120,0.25); color: var(--fg); font-size: 10px; display: flex; align-items: center; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sf-audioempty { flex: 1; border-radius: var(--r-sm); border: 1px dashed var(--border); color: var(--muted); font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.sf-sub-overlay { position: absolute; transform: translate(-50%, -50%); cursor: move; border: 1px dashed rgba(255,255,255,0.5); border-radius: 4px; padding: 2px 4px; max-width: 90%; }
+.sf-sub-overlay:hover, .sf-sub-overlay.dragging { border-color: var(--accent); }
+.sf-textrow { display: flex; gap: 8px; }
+.sf-textrow .sf-field { flex: 1; }
